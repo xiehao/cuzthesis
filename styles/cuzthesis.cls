@@ -16,68 +16,137 @@
 %---------------------------------------------------------------------------%
 %->> Declare options
 %---------------------------------------------------------------------------%
+\RequirePackage{kvoptions}%
+\SetupKeyvalOptions{
+    family=cuz,
+    prefix=cuz@,
+    setkeys=\kvsetkeys
+}
+
 %-
 %-> Layout
 %-
-\DeclareOption{singlesided}{% enable single-sided printing
-    \PassOptionsToClass{oneside}{ctexbook}%
+\newif\ifcuz@print@explicit \cuz@print@explicitfalse
+\newif\ifcuz@singlesided    \cuz@singlesidedtrue
+\newif\ifcuz@doublesided    \cuz@doublesidedfalse
+\newif\ifcuz@printcopy      \cuz@printcopyfalse
+\DeclareVoidOption{singlesided}{% enable single-sided printing
+    \cuz@print@explicittrue%
+    \cuz@singlesidedtrue%
+    \cuz@doublesidedfalse%
+    \cuz@printcopyfalse%
 }
-\newif\ifcuz@doublesided \cuz@doublesidedfalse
-\DeclareOption{doublesided}{% enable double-sided printing
-    \PassOptionsToClass{twoside}{ctexbook}%
+\DeclareVoidOption{doublesided}{% enable double-sided printing
+    \cuz@print@explicittrue%
+    \cuz@singlesidedfalse%
     \cuz@doublesidedtrue%
+    \cuz@printcopyfalse%
 }
-\newif\ifcuz@hdr \cuz@hdrfalse
-\DeclareOption{cuzhdr}{% enable cuz-styled header and footer
-    \cuz@hdrtrue%
-}
-\newif\ifcuz@printcopy \cuz@printcopyfalse
-\DeclareOption{printcopy}{% enable print copy layout
-    \PassOptionsToClass{twoside}{ctexbook}%
+\DeclareVoidOption{printcopy}{% enable print copy layout
+    \cuz@print@explicittrue%
+    \cuz@singlesidedfalse%
+    \cuz@doublesidedfalse%
     \cuz@printcopytrue%
 }
+
+\newif\ifcuz@hdr \cuz@hdrfalse
+\DeclareVoidOption{cuzhdr}{% enable cuz-styled header and footer
+    \cuz@hdrtrue%
+}
 \newif\ifcuz@plain \cuz@plainfalse
-\DeclareOption{plain}{
+\DeclareVoidOption{plain}{%
     \PassOptionsToClass{scheme=plain}{ctexbook}%
     \cuz@plaintrue%
 }
 \newif\ifcuz@blinded \cuz@blindedfalse
-\DeclareOption{blinded}{
+\DeclareVoidOption{blinded}{%
     \cuz@blindedtrue%
 }
+
 %-
-%-> 学位类型选项
+%-> 学位级别与类别选项
 %-
 \newif\ifcuz@bachelor \cuz@bachelortrue   % 默认本科
 \newif\ifcuz@master   \cuz@masterfalse
-\DeclareOption{bachelor}{%
+\newif\ifcuz@doctor   \cuz@doctorfalse
+\DeclareVoidOption{bachelor}{%
     \cuz@bachelortrue%
     \cuz@masterfalse%
+    \cuz@doctorfalse%
 }
-\DeclareOption{master}{%
+\DeclareVoidOption{master}{%
     \cuz@bachelorfalse%
     \cuz@mastertrue%
-    % 硕士论文默认使用 twoside（参照 doublesided 选项）
-    \PassOptionsToClass{twoside}{ctexbook}%
+    \cuz@doctorfalse%
 }
+\DeclareVoidOption{doctor}{%
+    \cuz@bachelorfalse%
+    \cuz@masterfalse%
+    \cuz@doctortrue%
+}
+
+\newif\ifcuz@academic     \cuz@academictrue   % 默认学术型（仅硕/博生效）
+\newif\ifcuz@professional \cuz@professionalfalse
+\DeclareVoidOption{academic}{%
+    \cuz@academictrue%
+    \cuz@professionalfalse%
+}
+\DeclareVoidOption{professional}{%
+    \cuz@academicfalse%
+    \cuz@professionaltrue%
+}
+
+%-
+%-> AI 工具使用声明选项（none | unused | used，auto 表示按学位自动设定）
+%-
+\DeclareStringOption[auto]{ai}
 
 %-
 %-> Draft version info
 %-
 \newif\ifcuz@versioninfo \cuz@versioninfofalse
-\DeclareOption{draftversion}{%
+\DeclareVoidOption{draftversion}{%
     \cuz@versioninfotrue%
 }
+
 %-
 %-> Handle non-implemented options
 %-
-\DeclareOption*{%
+\DeclareDefaultOption{%
     \PassOptionsToClass{\CurrentOption}{ctexbook}%
 }
+
 %-
-%-> Terminates all options processing
+%-> Terminates all options processing & resolve defaults
 %-
-\ProcessOptions\relax%
+\ProcessKeyvalOptions{cuz}\relax%
+
+% 1. 打印模式默认联动：若未显式指定，硕博默认启用 doublesided；显式指定 singlesided 时稳定覆盖
+\ifcuz@print@explicit\else
+    \ifcuz@bachelor\else
+        \cuz@singlesidedfalse%
+        \cuz@doublesidedtrue%
+    \fi
+\fi
+\ifcuz@doublesided
+    \PassOptionsToClass{twoside}{ctexbook}%
+\else
+    \ifcuz@printcopy
+        \PassOptionsToClass{twoside}{ctexbook}%
+    \else
+        \PassOptionsToClass{oneside}{ctexbook}%
+    \fi
+\fi
+
+% 2. AI 声明默认联动：本科默认 none，硕博默认 unused
+\def\cuz@tempa{auto}
+\ifx\cuz@ai\cuz@tempa
+    \ifcuz@bachelor
+        \def\cuz@ai{none}%
+    \else
+        \def\cuz@ai{unused}%
+    \fi
+\fi
 %---------------------------------------------------------------------------%
 %->> Load class information
 %---------------------------------------------------------------------------%
