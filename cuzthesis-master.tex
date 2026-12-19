@@ -1,6 +1,6 @@
 % !TEX program = xelatex
 % !TEX options = -synctex=1 -interaction=nonstopmode -shell-escape -file-line-error "%DOC%"
-% !BIB program = bibtex
+% !BIB program = biber
 %---------------------------------------------------------------------------%
 %-                                                                         -%
 %-                   浙江传媒学院硕士学位论文模板                          -%
@@ -28,7 +28,7 @@
 % 5. 在 src/master/mainmatter/ 目录下编写各章节内容
 % 6. 使用 ./scripts/run.sh -xa cuzthesis-master.tex 命令编译论文
 %
-\documentclass[singlesided,cuzhdr,master]{styles/cuzthesis}%
+\documentclass[doublesided,cuzhdr,master]{styles/cuzthesis}%
 
 %->> 文档类选项说明
 %---------------------------------------------------------------------------%
@@ -85,24 +85,25 @@
 % 设置页面布局为普通格式（无页眉页脚）
 \plainmatter
 
-% 生成论文封面（外封面）
-% 封面内容根据 initialization.tex 中的信息自动生成
-\maketitle
-
-%->> 原创性声明与版权授权书
-%---------------------------------------------------------------------------%
-% 生成原创性声明与版权授权书页（二者在同一页）
-% 如需修改声明内容，请修改 cuzthesis.cfg 或 cuzthesis-master.cfg 中的相关宏
-\makedeclaration
+% 生成硕士论文外封面
+\makeoutercover
 
 %->> 内页封面
 %---------------------------------------------------------------------------%
-% 内页封面与外封面类似，暂用 \maketitle 占位，后续单独实现硕士内页封面
-\maketitle
+% 生成硕士论文内封面
+\makeinnercover
+
+%->> 原创性声明、版权授权书与 AI 使用声明
+%---------------------------------------------------------------------------%
+% ai=none：不生成 AI 声明；ai=unused：生成未使用声明；ai=used：生成使用声明。
+% 使用 ai=used 时，请在 initialization.tex 中填写工具、用途及涉及内容。
+\makedeclaration
 
 %->> 前置部分：摘要、目录
 %---------------------------------------------------------------------------%
-% 更改页面布局为无页脚格式（前置部分使用罗马数字页码）
+% 前置部分使用小写罗马数字页码。
+\frontmatter
+% 更改页面布局为前置部分格式（无页眉，页脚居中罗马数字页码）
 \nofootermatter
 
 % 导入中英文摘要
@@ -110,17 +111,21 @@
 % 注意：硕士论文英文摘要须另起一页（已在 abstracts.tex 中通过 \clearpage 实现）
 \input{src/thesis_master/frontmatter/abstracts}
 
-% 生成目录
-% 目录自动根据各级标题生成，无需手动编辑
+% 生成目录、图目录和表目录；三者均写入总目录。
 \tableofcontents
-% \listoffigures  % 图目录（可选）
-% \listoftables   % 表目录（可选）
+\clearpage
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
 % \listoflistings % 代码目录（可选）
 
 %->> 主体部分：论文正文
 %---------------------------------------------------------------------------%
 % 更改页面布局为主体格式（有页眉页脚）
 \mainmatter
+\masterbodyformat
 
 % 导入论文主体内容（包含所有章节）
 % mainbody.tex 文件通过 \input 命令引用各个章节文件
@@ -132,10 +137,9 @@
 % 添加参考文献到目录和书签
 \intotoc{\bibname}
 
-% 生成参考文献
-% 参考文献数据库文件为 bibliography/references.bib
-% 如需添加新的参考文献，请编辑该文件
-\bibliography{bibliography/references}
+% 参考文献暂沿用现有 BibTeX/natbib 接口；待完成 biblatex+biber 迁移后再切换。
+% 当前阶段可暂时注释以下两行，避免将未验证的文献后端混入核心版式改造。
+% \bibliography{bibliography/references}
 
 % 设置为附录模式（章节编号变为"附录A"等格式）
 \appendix
@@ -144,8 +148,14 @@
 % 在 src/thesis_master/backmatter/appendices.tex 中编写附录内容
 \input{src/thesis_master/backmatter/appendices}
 
-% 后记部分：攻读学位期间主要科研成果、致谢
+% 后置部分：索引、研究成果与致谢
 \backmatter
+
+% 三类索引：创新索引、主题索引、专有名称索引。
+% 正文中分别使用 \innovationindex{排序键}{词条}、
+% \subjectindex{拼音排序键}{词条}、\propernameindex{拼音排序键}{词条}。
+% 排序键填写方式见 README；没有索引内容时可注释此命令。
+\printmasterindexes
 
 % 导入攻读学位期间主要科研成果
 % 在 src/thesis_master/backmatter/achievements.tex 中填写科研成果列表

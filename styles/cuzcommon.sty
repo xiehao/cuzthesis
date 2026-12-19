@@ -48,6 +48,41 @@
 \newcommand{\major}[1]{\gdef\cuz@value@major{\ifcuz@blinded\cuz@label@blindedtext\else#1\fi}}
 \newcommand{\class}[1]{\gdef\cuz@value@class{\ifcuz@blinded\cuz@label@blindedtext\else#1\fi}}
 \newcommand{\institute}[1]{\gdef\cuz@value@institute{\ifcuz@blinded\cuz@label@blindedtext\else#1\fi}}
+%---------------------------------------------------------------------------%
+%->> 硕士/博士封面扩展元信息
+%---------------------------------------------------------------------------%
+\newcommand{\schoolcode}[1]{\gdef\cuz@value@schoolcode{#1}}
+\newcommand{\classification}[1]{\gdef\cuz@value@classification{#1}}
+\newcommand{\udc}[1]{\gdef\cuz@value@udc{#1}}
+\newcommand{\thesistype}[1]{\gdef\cuz@value@thesistype{#1}}
+\newcommand{\submissiondate}[1]{\gdef\cuz@value@submissiondate{#1}}
+\newcommand{\copyrightdate}[1]{\gdef\cuz@value@copyrightdate{#1}}
+\newcommand{\declassificationperiod}[1]{\gdef\cuz@value@declassificationperiod{#1}}
+\newcommand{\englishauthor}[1]{\gdef\cuz@value@englishauthor{#1}}
+\newcommand{\englishadvisor}[1]{\gdef\cuz@value@englishadvisor{#1}}
+\newcommand{\aiuse}[1]{\gdef\cuz@value@aiuse{#1}}
+% 未填写的可选元信息默认为空，封面仍可编译。
+\providecommand{\cuz@value@researchdirection}{}
+\providecommand{\cuz@value@institute}{}
+\providecommand{\cuz@value@confidential}{}
+\providecommand{\cuz@value@submissiondate}{}
+\providecommand{\cuz@value@schoolcode}{}
+\providecommand{\cuz@value@classification}{}
+\providecommand{\cuz@value@udc}{}
+\providecommand{\cuz@value@thesistype}{}
+\providecommand{\cuz@value@submissiondate}{}
+\providecommand{\cuz@value@copyrightdate}{}
+\providecommand{\cuz@value@declassificationperiod}{}
+\providecommand{\cuz@value@englishauthor}{}
+\providecommand{\cuz@value@englishadvisor}{}
+\providecommand{\cuz@value@aiprovider}{}
+\providecommand{\cuz@value@aiusage}{}
+\providecommand{\cuz@value@aicontent}{}
+
+\newcommand{\aiprovider}[1]{\gdef\cuz@value@aiprovider{#1}}
+\newcommand{\aiusage}[1]{\gdef\cuz@value@aiusage{#1}}
+\newcommand{\aicontent}[1]{\gdef\cuz@value@aicontent{#1}}
+
 
 %---------------------------------------------------------------------------%
 %->> 公共日期命令（所有类中定义相同）

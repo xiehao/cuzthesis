@@ -627,6 +627,103 @@
     \fi
 }
 %---------------------------------------------------------------------------%
+%->> 硕士论文专用封面与声明
+%---------------------------------------------------------------------------%
+% 外封面：依照学校硕士模板提供标题、提交日期及学位类型。
+\newcommand{\makeoutercover}{%
+    \ifcuz@master
+        \cleardoublepage\thispagestyle{empty}\begin{titlepage}\centering
+        \vspace*{0.22\textheight}
+        {\heiti\zihao{1}\bfseries 浙江传媒学院\par}
+        \vspace{2em}
+        {\heiti\zihao{2}\bfseries
+          \ifcuz@academic 学术学位硕士论文\else 专业学位硕士论文\fi\par}
+        \vfill
+        {\songti\zihao{3}\cuz@value@submissiondate\par}
+        \vspace*{0.12\textheight}
+        \end{titlepage}
+    \else
+        \ClassWarning{cuzthesis}{\string\makeoutercover is intended for master mode}\fi
+}
+% 内封面：元信息逐项独立，空字段不输出，避免本科封面表格被误用。
+\newcommand{\makeinnercover}{%
+    \ifcuz@master
+        \cleardoublepage\thispagestyle{empty}
+        \begin{center}\vspace*{8mm}
+        {\heiti\zihao{2}\bfseries 浙江传媒学院\par}\vspace{8mm}
+        {\heiti\zihao{2}\bfseries
+          \ifcuz@academic 学术学位硕士论文\else 专业学位硕士论文\fi\par}\vspace{12mm}
+        {\heiti\zihao{3}\bfseries\cuz@value@title\par}\vspace{4mm}
+        {\rmfamily\zihao{4}\MakeTextUppercase{\cuz@value@englishtitle}\par}
+        \vspace{14mm}
+        \renewcommand{\arraystretch}{1.8}
+        \begin{tabular}{r l}
+        中图分类号：&\cuz@value@classification\\
+        学校代码：&\cuz@value@schoolcode\\
+        UDC：&\cuz@value@udc\\
+        密级：&\cuz@value@confidential\\
+        论文类型：&\cuz@value@thesistype\\
+        作者姓名：&\cuz@value@author\\
+        学号：&\cuz@value@authorid\\
+        指导教师：&\cuz@value@advisor\quad\cuz@value@advisortitle\\
+        学科专业：&\cuz@value@major\\
+        研究方向：&\cuz@value@researchdirection\\
+        培养单位：&\cuz@value@institute\\
+        \end{tabular}
+        \vfill {\songti\zihao{4}\cuz@value@submissiondate\par}
+        \end{center}\clearpage
+    \else
+        \ClassWarning{cuzthesis}{\string\makeinnercover is intended for master mode}\fi
+}
+\newcommand{\cuz@master@declarationpage}[2]{%
+    \cleardoublepage\thispagestyle{empty}\begingroup
+    \songti\zihao{4}\setlength{\parindent}{2em}\setlength{\parskip}{0pt}
+    \setlength{\baselineskip}{28pt}% 声明正文采用较宽松行距，后续按学校正式规范校准
+    \begin{center}{\heiti\zihao{3}\bfseries #1\par}\end{center}
+    \vspace{2.5em}#2\par\vfill
+    \noindent\hfill 作者签名：\rule{5em}{0.4pt}\qquad 日期：\rule{2em}{0.4pt}年\rule{2em}{0.4pt}月\rule{2em}{0.4pt}日\par
+    \endgroup\clearpage
+}
+\newcommand{\cuz@master@copyrightpage}{%
+    \cleardoublepage\thispagestyle{empty}\begingroup
+    \songti\zihao{4}\setlength{\parindent}{2em}\setlength{\parskip}{0pt}
+    \setlength{\baselineskip}{26pt}
+    \begin{center}{\heiti\zihao{3}\bfseries 学位论文版权使用授权书\par}\end{center}
+    \vspace{2.5em}
+    本学位论文作者完全了解学校有关保留、使用学位论文的规定，同意学校保留并向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅。本人授权浙江传媒学院可以将本学位论文的全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或扫描等复制手段保存和汇编本学位论文。\par
+    \vspace{2em}本学位论文属于：\par\vspace{1em}
+    \noindent 1. 保密\,\ensuremath{\square}，在\rule{3em}{0.4pt}年解密后适用本授权书。\par\vspace{1em}
+    \noindent 2. 不保密\,\ensuremath{\square}。\par
+    \vspace{0.5em}\hfill（请在以上相应方框内打“√”）\par\vfill
+    \noindent 作者签名：\rule{5em}{0.4pt}\qquad 日期：\rule{2em}{0.4pt}年\rule{2em}{0.4pt}月\rule{2em}{0.4pt}日\par\vspace{1.5em}
+    \noindent 导师签名：\rule{5em}{0.4pt}\qquad 日期：\rule{2em}{0.4pt}年\rule{2em}{0.4pt}月\rule{2em}{0.4pt}日\par
+    \endgroup\clearpage
+}
+\newcommand{\cuz@master@aiunusedpage}{%
+    \cuz@master@declarationpage{学位论文关于未使用人工智能工具的声明}{本人在学位论文的研究与撰写过程中未使用任何生成式人工智能工具（指能够根据提示自动生成文本、代码、图表等内容的大模型及其衍生工具）。所有内容均基于个人研究、文献阅读及实验数据完成，本人承诺符合学术诚信要求，论文中不存在任何人工智能辅助生成内容。违反本声明所产生的责任与后果，由本人独立承担。}%
+}
+\newcommand{\cuz@master@aiusedpage}{%
+    \cuz@master@declarationpage{学位论文关于使用人工智能工具的声明}{本人在学位论文撰写过程中使用了人工智能工具，现就有关使用情况说明如下：本学位论文的核心观点、研究设计、实验方案、论证过程均由本人独立完成；人工智能生成内容均经过本人人工审核、修改与验证，并对其内容负责。本人对论文全部内容的原创性、真实性、学术规范性承担全部责任，不存在由人工智能代写、伪造等学术不端行为。本人承诺人工智能工具在学位论文（实践成果报告）中的使用符合国家相关法律法规要求，不存在不当使用行为，愿意接受审查与监督，并独立承担相应责任和后果。\par\vspace{1em}\noindent 一、工具名称、版本号：\cuz@value@aiprovider\par\vspace{0.8em}\noindent 二、使用范围及过程：\cuz@value@aiusage\par\vspace{0.8em}\noindent 三、涉及章节、段落、图表及其他说明：\cuz@value@aicontent}%
+}
+% 保存本科原有声明页实现。硕士专用声明不得改变本科声明页版式。
+\let\cuz@bachelor@makedeclaration\makedeclaration
+\renewcommand{\makedeclaration}{%
+    \ifcuz@master
+      \cuz@master@declarationpage{浙江传媒学院学位论文原创性声明}{本人郑重声明：所提交的学位论文是本人在导师的指导下，独立进行研究所取得的研究成果。除文中已经加以标注引用的内容外，本论文不包含其他个人或集体已经发表或撰写过的研究成果，也不含为获得浙江传媒学院或其它教育机构的学位证书而使用过的材料。对本文的研究作出重要贡献的个人和集体，均已在文中以明确方式标明。本人承担本声明的法律责任。}
+      \cuz@master@copyrightpage
+      \ifdefstring{\cuz@ai}{none}{}{%
+        \ifdefstring{\cuz@ai}{used}{%
+          \cuz@master@aiusedpage
+        }{%
+          \cuz@master@aiunusedpage
+        }%
+      }%
+    \else
+      \cuz@bachelor@makedeclaration
+    \fi
+}
+
+%---------------------------------------------------------------------------%
 %->> Configure table of contents
 %---------------------------------------------------------------------------%
 %- define spacing and length
@@ -726,19 +823,25 @@
     \@afterheading
 }
 \def\@makechapterhead#1{%
-    % \vspace{1.5ex} %\vspace*{20\p@}%
-    {
-            \parindent \z@ % \centering
-            \songti\zihao{4}\bfseries\rmfamily
-            \ifnum \c@secnumdepth >\m@ne
+    \ifcuz@master
+        % 硕士：三号黑体居中，章序与标题之间空一个汉字。
+        {\parindent\z@\centering\heiti\zihao{3}\bfseries
+            \ifnum\c@secnumdepth>\m@ne
                 \if@mainmatter
-                    \CTEXthechapter \hskip 0.5em%
+                    \CTEXthechapter\hskip 1em%
                 \fi
             \fi
-            \interlinepenalty\@M
-            #1\par\nobreak
-        }
-    \vspace{.6ex}
+            \interlinepenalty\@M #1\par\nobreak}
+        \vspace{24pt}%
+    \else
+        % 本科沿用原有标题格式，避免硕士版式改造影响本科。
+        {\parindent\z@\songti\zihao{4}\bfseries\rmfamily
+            \ifnum\c@secnumdepth>\m@ne
+                \if@mainmatter\CTEXthechapter\hskip 0.5em\fi
+            \fi
+            \interlinepenalty\@M #1\par\nobreak}
+        \vspace{.6ex}%
+    \fi
 }
 \def\@schapter#1{%
     \@makeschapterhead{#1}
@@ -759,41 +862,56 @@
 %---------------------------------------------------------------------------%
 %- define Chinese keywords
 \newcommand{\chinesekeywords}[1]{%
-    % \vspace{\baselineskip}
-    {\bfseries\cuz@label@chinesekeywords} #1
+    {\bfseries\cuz@label@chinesekeywords} #1%
 }
 %- define Chinese abstract
 \newenvironment{chineseabstract}[1]{%
     \clearpage
-    % \setlength{\parskip}{0.0\baselineskip}
-    \begin{center}
-        \zihao{3}\heiti\cuz@value@title
-    \end{center}
-    \par
-    % \vspace{2ex}
-    {\bfseries\cuz@label@chineseabstract：}%\hspace{-0.8em}
-    \def\temp{\chinesekeywords{#1}}
-}{
+    \ifcuz@master
+        \phantomsection
+        \addcontentsline{toc}{chapter}{\cuz@label@chineseabstract}%
+        \begingroup
+        \setlength{\parindent}{2em}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\baselineskip}{20pt}% 固定 20 磅行距
+        \begin{center}{\zihao{3}\heiti\cuz@value@title\par}\vspace{1.5em}%
+            {\zihao{-3}\heiti\bfseries 摘要\par}\end{center}\vspace{1em}%
+        \zihao{-4}\songti
+        \def\temp{\par\vspace{1.5em}{\zihao{4}\heiti\bfseries 关键词：}\zihao{-4}\songti #1}%
+    \else
+        \begin{center}\zihao{3}\heiti\cuz@value@title\end{center}
+        \par {\bfseries\cuz@label@chineseabstract：}%
+        \def\temp{\chinesekeywords{#1}}%
+    \fi
+}{%
     \par\temp\par
+    \ifcuz@master\endgroup\fi
 }
-%- define Engish keywords
+%- define English keywords
 \newcommand{\englishkeywords}[1]{%
-    % \vspace{\baselineskip}
-    {\bfseries\cuz@label@englishkeywords} #1
+    {\bfseries\cuz@label@englishkeywords} #1%
 }
 %- define English abstract
 \newenvironment{englishabstract}[1]{%
-    % \vspace{8ex} % no clear page, right after the Chinese abstract, a wired style.
-    % \setlength{\parskip}{0.0\baselineskip}
-    \begin{center}
-        \zihao{3}\bfseries\MakeTextUppercase{\cuz@value@englishtitle}
-    \end{center}
-    \par
-    % \vspace{2ex}
-    {\bfseries\cuz@label@englishabstract:}\hspace{-.5em}
-    \def\temp{\englishkeywords{#1}}
-}{
+    \ifcuz@master
+        \phantomsection
+        \addcontentsline{toc}{chapter}{\cuz@label@englishabstract}%
+        \begingroup
+        \setlength{\parindent}{2em}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\baselineskip}{20pt}%
+        \begin{center}{\zihao{3}\rmfamily\bfseries\MakeTextUppercase{\cuz@value@englishtitle}\par}\vspace{3em}%
+            {\zihao{4}\bfseries ABSTRACT\par}\end{center}\vspace{2em}%
+        \zihao{-4}\rmfamily
+        \def\temp{\par\vspace{2em}{\zihao{4}\bfseries KEY WORDS: }\zihao{-4}\rmfamily #1}%
+    \else
+        \begin{center}\zihao{3}\bfseries\MakeTextUppercase{\cuz@value@englishtitle}\end{center}
+        \par {\bfseries\cuz@label@englishabstract:}\hspace{-.5em}%
+        \def\temp{\englishkeywords{#1}}%
+    \fi
+}{%
     \par\temp\par
+    \ifcuz@master\endgroup\fi
 }
 %- define acknowledgement
 \newenvironment{acknowledgement}{
@@ -801,15 +919,18 @@
     \chapter*{\songti\cuz@label@acknowledgement}
     \chaptermark{\cuz@label@acknowledgement}
     \vspace{2ex}
-    % \linespread{1.3}
-    % \renewcommand{\baselinestretch}{1.3}
-    % \setlength{\parskip}{0.4\baselineskip}
-    % \selectfont
+    \ifcuz@master
+        \zihao{-4}\songti\selectfont
+        \setlength{\parindent}{2em}% 硕士正文/后置部分统一首行缩进
+        \setlength{\parskip}{0pt}%
+        \setlength{\baselineskip}{20pt}%
+    \fi
 }{
     \par
 }
 %- define appendices
 \newenvironment{appendices}{
+    \begingroup
     \intotoc{\cuz@label@appendices}% should be placed first
     \chapter*{\songti\cuz@label@appendices}
     \chaptermark{\cuz@label@appendices}
@@ -839,8 +960,15 @@
             indent = 2em,
         }
     }
+    \ifcuz@master
+        \zihao{-4}\songti\selectfont
+        \setlength{\parindent}{2em}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\baselineskip}{20pt}%
+    \fi
 }{
     \par
+    \endgroup
 }
 \newenvironment{cuzchapter}[2]{
     \chapter{#1}

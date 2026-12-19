@@ -1,27 +1,28 @@
 %---------------------------------------------------------------------------%
-%-                                                                         -%
-%-                             附录                                        -%
-%-                                                                         -%
+%- 硕士论文附录示例
+%- 附录为可选部分；无附录时可从主文件中注释对应 \input。
+%- 主文件已调用 \appendix；本环境使用 A、B、C……作为附录内一级标题编号。
 %---------------------------------------------------------------------------%
-%- Copyright (C) Hao XIE <oaheix@gmail.com>
-%- This is free software: you can redistribute it and/or modify it
-%- under the terms of the GNU General Public License as published by
-%- the Free Software Foundation, either version 3 of the License, or
-%- (at your option) any later version.
-%---------------------------------------------------------------------------%
-%- 硕士论文附录框架
-%- 附录为可选部分，一般存放不适合在正文中列出的大段内容，
-%- 如较长的图片、表格、源代码等。若无附录，可注释掉主文档中的相应 \input 命令。
-%---------------------------------------------------------------------------%
-
 \begin{appendices}\label{sec:appendices}
 
-	% 此处填写附录内容
-	% 附录中的子节请使用普通 \section{} 命令，章节编号将以A、B等字母序显示
+\section{附录示例}\label{sec:appendix-example}
+这里填写附录内容。附录正文沿用硕士正文的小四号宋体、首行缩进两个汉字和固定 20 磅行距。
 
-	\section{附录示例}\label{sec:appendix-example}
-
-	% 此处填写附录示例内容
+% 附录中的图表和公式按附录节编号，例如 A-1。
+% 长表示例：
+% \begin{longtable}{p{0.25\textwidth}p{0.60\textwidth}}
+%   \caption{附录长表示例}\label{tab:appendix-longtable}\\
+%   \toprule 项目 & 说明 \\
+%   \midrule
+%   \endfirsthead
+%   \mastercontinuedcaption{附录长表示例}
+%   \toprule 项目 & 说明 \\
+%   \midrule
+%   \endhead
+%   条目一 & 跨页表格内容…… \\
+%   条目二 & 跨页表格内容…… \\
+%   \bottomrule
+% \end{longtable}
 
 \end{appendices}
 %---------------------------------------------------------------------------%
