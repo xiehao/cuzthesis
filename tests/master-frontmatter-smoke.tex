@@ -20,12 +20,12 @@
 % 【使用说明】
 % 1. 首次使用时，请先阅读本文件中的注释，了解各选项的功能
 % 2. 根据需要修改文档类选项和宏包选项
-% 3. 在 src/common/initialization.tex 中填写论文基本信息
+% 3. 在 src/thesis/common/initialization.tex 中填写论文基本信息
 %    - 将 \degree{} 设置为 \degree{硕士}
 %    - 填写 \researchdirection{...}（研究方向）
 %    - 填写 \degreetype{...}（学位授予类别，如：学术型）
-% 4. 在 src/master/frontmatter/abstracts.tex 中编写中英文摘要
-% 5. 在 src/master/mainmatter/ 目录下编写各章节内容
+% 4. 在 src/thesis/frontmatter/master/abstracts.tex 中编写中英文摘要
+% 5. 在 src/thesis/mainmatter/master/ 目录下编写各章节内容
 % 6. 使用 ./scripts/run.sh -xa cuzthesis-master.tex 命令编译论文
 %
 \documentclass[singlesided,cuzhdr,master]{styles/cuzthesis}%
@@ -69,7 +69,7 @@
 %->> 初始化信息
 %---------------------------------------------------------------------------%
 % 导入初始化文件，包含论文的基本信息（标题、作者、学院等）
-% 在 src/common/initialization.tex 中修改以下信息：
+% 在 src/thesis/common/initialization.tex 中修改以下信息：
 % - 论文标题（中英文）
 % - 作者姓名、学号
 % - 指导教师姓名、职称
@@ -78,7 +78,8 @@
 % - 毕业年份
 % 注意：硕士生请将 \degree{} 改为 \degree{硕士}，并填写
 %       \researchdirection{...} 和 \degreetype{...}
-\input{src/common/initialization}
+\input{src/thesis/common/initialization}
+\degree{硕士} % 测试夹具覆盖项目级默认学位层次
 
 %->> 前置部分：封面
 %---------------------------------------------------------------------------%
@@ -103,9 +104,9 @@
 \nofootermatter
 
 % 导入中英文摘要
-% 在 src/thesis_master/frontmatter/abstracts.tex 中编写中英文摘要和关键词
+% 在 src/thesis/frontmatter/master/abstracts.tex 中编写中英文摘要和关键词
 % 注意：硕士论文英文摘要须另起一页（已在 abstracts.tex 中通过 \clearpage 实现）
-\input{src/thesis_master/frontmatter/abstracts}
+\input{src/thesis/frontmatter/master/abstracts}
 
 % 生成目录、图目录和表目录
 \tableofcontents
@@ -125,7 +126,7 @@
 
 % 导入论文主体内容（包含所有章节）
 % mainbody.tex 文件通过 \input 命令引用各个章节文件
-% 如需添加或删除章节，请修改 src/thesis_master/mainmatter/mainbody.tex 文件
+% 如需添加或删除章节，请修改 src/thesis/mainmatter/mainbody.tex 文件
 \chapter{测试正文}
 \section{一级标题}
 这里是正文测试段落，用于检查小四号宋体、首行缩进两个汉字和固定 20 磅行距。
@@ -154,18 +155,18 @@
 \appendix
 
 % 导入附录内容（若无则可注释掉）
-% 在 src/thesis_master/backmatter/appendices.tex 中编写附录内容
+% 在 src/thesis/backmatter/appendices.tex 中编写附录内容
 % layout smoke test: appendices omitted
 
 % 后记部分：攻读学位期间主要科研成果、致谢
 \backmatter
 
 % 导入攻读学位期间主要科研成果
-% 在 src/thesis_master/backmatter/achievements.tex 中填写科研成果列表
+% 在 src/thesis/backmatter/master/achievements.tex 中填写科研成果列表
 % layout smoke test: achievements omitted
 
 % 导入致谢部分
-% 在 src/thesis_master/backmatter/acknowledgement.tex 中编写致谢内容
+% 在 src/thesis/backmatter/master/acknowledgement.tex 中编写致谢内容
 % layout smoke test: acknowledgement omitted
 
 \end{document}

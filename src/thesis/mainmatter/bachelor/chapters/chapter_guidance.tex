@@ -1,0 +1,892 @@
+    \section{环境配置与安装}\label{sec:installation}
+
+    在开始使用 cuzthesis 模板之前，需要先配置 \LaTeX{} 环境并安装必要的软件。本节将介绍环境配置和模板安装的步骤。
+
+    \subsection{\LaTeX{} 环境配置}\label{sub:latex-environment}
+
+    \LaTeX{} 是一种基于 \TeX{} 的排版系统，用于生成高质量的科技和学术文档。要使用 cuzthesis 模板，首先需要安装 \LaTeX{} 发行版。
+
+    \begin{itemize}
+        \item \textbf{Windows 系统}：推荐安装 TeX Live 或 MiKTeX。
+            \begin{itemize}
+                \item TeX Live：访问 \url{https://tug.org/texlive/} 下载并安装完整版 TeX Live。
+                \item MiKTeX：访问 \url{https://miktex.org/} 下载并安装 MiKTeX。
+            \end{itemize}
+
+        \item \textbf{macOS 系统}：推荐安装 MacTeX。
+            \begin{itemize}
+                \item 访问 \url{https://tug.org/mactex/} 下载并安装 MacTeX。
+                \item 也可以通过 Homebrew 安装：\verb|brew install --cask mactex|
+            \end{itemize}
+
+        \item \textbf{Linux 系统}：推荐安装 TeX Live。
+            \begin{itemize}
+                \item Ubuntu/Debian：\verb|sudo apt install texlive-full|
+                \item Fedora：\verb|sudo dnf install texlive-scheme-full|
+                \item Arch Linux：\verb|sudo pacman -S texlive-most texlive-lang|
+            \end{itemize}
+    \end{itemize}
+
+    \subsection{编辑器选择}\label{sub:editor-choice}
+
+    \LaTeX{} 文档可以使用任何文本编辑器编写，但使用专门的 \LaTeX{} 编辑器或配置好的代码编辑器可以提高工作效率。以下是一些推荐的编辑器：
+
+    \begin{itemize}
+        \item \textbf{VS Code}：搭配 \LaTeX{} Workshop 插件，提供语法高亮、自动补全、实时预览等功能。
+        \item \textbf{TeXstudio}：集成开发环境，提供丰富的编辑功能和内置预览。
+        \item \textbf{Overleaf/TeXPage}：基于网页的在线 \LaTeX{} 编辑器，支持协作编辑。
+        \item \textbf{Texmaker/TeXworks}：轻量级编辑器，适合初学者使用。
+    \end{itemize}
+
+    \subsection{获取模板}\label{sub:get-template}
+
+    cuzthesis 模板可以从 GitHub 仓库获取：
+
+    \begin{itemize}
+        \item 访问 \url{https://github.com/xiehao/CUZThesis} 下载最新版本的模板。
+        \item 点击 "Code" 按钮，然后选择 "Download ZIP"，或者使用 Git 克隆仓库：
+        \begin{verbatim}
+    git clone https://github.com/xiehao/CUZThesis.git
+        \end{verbatim}
+        \item 解压下载的文件到本地目录。
+    \end{itemize}
+
+    \begin{leftbar}
+        \noindent\textbf{注意：}建议下载整个 cuzthesis 文件夹，而不是单独的文档类文件。cuzthesis 模板不仅提供了相应的类文件，还包括参考文献样式、示例图片等完成学位论文所需的所有组件。
+    \end{leftbar}
+\begin{cuzchapter}{使用指南与示例}{chap:guide}
+
+    %---------------------------------------------------------------------------%
+    %->> 使用指南章节写作指南
+    %---------------------------------------------------------------------------%
+    % 本章主要提供模板的使用指南和示例，帮助用户快速上手
+    % 一个完整的使用指南章节应包含以下几个部分：
+    % 1. 环境配置：介绍模板的安装和环境配置
+    % 2. 基本用法：介绍模板的基本使用方法
+    % 3. 高级功能：介绍模板的高级功能和定制方法
+    % 4. 常见问题：解答用户可能遇到的常见问题
+    % 5. 使用示例：提供各种排版元素的使用示例
+
+    \section{模板概述}\label{sec:overview}
+
+    cuzthesis 是为浙江传媒学院本科生设计的毕业论文 \LaTeX{} 模板，旨在帮助学生高效、规范地完成毕业论文的排版工作。本章将详细介绍模板的使用方法和各种功能，帮助用户快速上手并充分利用模板的各项特性。
+
+    为方便使用及更好地展示 \LaTeX{} 排版的优秀特性，cuzthesis 对框架和文件体系进行了细致地处理，尽可能地对各个功能和板块进行了模块化和封装。对于初学者来说，众多的文件目录也许一开始让人觉得有些无所适从，但阅读完本章的使用说明后，会发现原来使用思路是简单而清晰的。
+
+    当对 \LaTeX{} 有一定的认识和了解后，用户会发现其相对 Word 类排版系统极具吸引力的优秀特性。若是初学者，请不要退缩，请稍加尝试和坚持，以领略到 \LaTeX{} 的非凡魅力，并可以通过阅读相关资料如 \LaTeX{} Wikibook\citep{wikibook2014latex}来完善自己的使用知识。
+
+
+    \section{快速入门}\label{sec:quickstart}
+
+    本节将介绍如何快速开始使用 cuzthesis 模板撰写论文。
+
+    \subsection{编译模板}
+
+    首次使用模板时，建议先编译一次模板，确保环境配置正确。编译模板的方法有以下几种：
+
+    \begin{itemize}
+        \item \textbf{使用编译脚本}：
+        \begin{itemize}
+            \item \textbf{Windows}：双击运行 scripts/run.bat 脚本。
+            \item \textbf{Linux 或 macOS}：在终端中执行以下命令：
+            \begin{verbatim}
+chmod +x ./scripts/run.sh
+./scripts/run.sh -xa cuzthesis.tex
+            \end{verbatim}
+            其中，第一个参数 -xa 指定编译模式（x 表示使用 \hologo{XeLaTeX}，a 表
+            示使用 \hologo{BibTeX}），第二个参数 cuzthesis.tex 指定要编译的文件
+            名（包含 .tex 扩展名）。
+        \end{itemize}
+
+        \item \textbf{使用 \LaTeX{} 编辑器}：
+        \begin{itemize}
+            \item 打开 cuzthesis.tex 文件。
+            \item 选择 \hologo{XeLaTeX} 编译引擎。
+            \item 点击编译按钮或使用快捷键（VS Code 中为 Ctrl+Alt+B）。
+        \end{itemize}
+    \end{itemize}
+
+    编译成功后，将在 cache 文件夹中生成 PDF 文档。如果编译过程中遇到问题，请参考本章后面的"常见问题"部分。
+
+    \subsection{修改论文信息}
+
+    编译成功后，下一步是修改项目级共享信息。打开 src/common/project-metadata.tex 文件，修改以下信息：
+
+    \begin{itemize}
+        \item 论文标题：修改 \verb|\title{}| 和 \verb|\englishtitle{}|
+        \item 作者信息：修改 \verb|\author{}| 和 \verb|\authorid{}|
+        \item 指导教师信息：修改 \verb|\advisor{}| 和 \verb|\advisortitle{}|
+        \item 学院和专业信息：修改 \verb|\major{}|、\verb|\class{}| 和 \verb|\institute{}|
+        \item 毕业年份：修改 \verb|\graduateyear{}|
+    \end{itemize}
+
+    论文专属信息（如密级、声明日期、签名图片等）则在 src/thesis/common/initialization.tex 中修改。任务书、开题报告、文献综述与论文共用的题目、作者和导师信息只需在 project-metadata.tex 中填写一次。修改完成后，重新编译模板，查看修改效果。
+
+    \subsection{生成盲审版本}
+
+    在提交论文进行盲审时，需要隐去作者、指导教师、学校等相关信息。cuzthesis 模板提供了盲审选项，只需在 cuzthesis.tex 文件中添加 blinded 选项即可：
+
+    \begin{listing}[htbp]
+        \caption{添加盲审选项}
+        \label{code:blinded-option}
+        \begin{texcode}
+            % 正式版本
+            \documentclass[singlesided,cuzhdr]{styles/cuzthesis}
+
+            % 盲审版本
+            \documentclass[singlesided,cuzhdr,blinded]{styles/cuzthesis}
+        \end{texcode}
+    \end{listing}
+
+    添加盲审选项后，重新编译模板，生成的 PDF 文档将隐去作者、指导教师、学校等相关信息。
+
+    \section{文档目录简介}\label{sec:directory}
+
+    本部分主要介绍 cuzthesis 工程的目录结构，以帮助读者理解各部分的含义和用途。了解文档的组织结构对于高效使用模板和维护论文至关重要。
+
+    \subsection{目录结构概览}\label{sub:directory-overview}
+
+    cuzthesis 模板采用模块化的目录结构，将不同功能的文件分门别类地组织在不同的文件夹中，使得整个工程结构清晰、易于维护。总体结构如下所示：
+
+    \begingroup
+    \small\linespread{1}
+    \begin{center}
+        \begin{verbatim}
+            ├── bibliography
+            │   ├── gbt7714-plain.bst
+            │   ├── gbt7714-unsrt.bst
+            │   └── references.bib
+            ├── cache
+            │   └── ...
+            ├── cuzassignment.tex
+            ├── cuzopening.tex
+            ├── cuzreview.tex
+            ├── cuzthesis.tex
+            ├── guidance.pdf
+            ├── figures
+            │   └── ...
+            ├── latexmkrc
+            ├── README.md
+            ├── scripts
+            │   ├── clean.sh
+            │   ├── run.bat
+            │   └── run.sh
+            ├── src
+            │   ├── assignment
+            │   │   └── assignmentbody.tex
+            │   ├── common
+            │   │   └── initialization.tex
+            │   ├── opening
+            │   │   └── openingbody.tex
+            │   ├── review
+            │   │   └── reviewbody.tex
+            │   └── thesis
+            │       ├── backmatter
+            │       │   ├── acknowledgement.tex
+            │       │   └── appendices.tex
+            │       ├── frontmatter
+            │       │   └── abstracts.tex
+            │       └── mainmatter
+            │           ├── chapter_conclusions.tex
+            │           ├── chapter_design.tex
+            │           ├── chapter_guidance.tex
+            │           ├── chapter_introduction.tex
+            │           ├── chapter_literature.tex
+            │           └── mainbody.tex
+            └── styles
+                ├── artracom.sty
+                ├── artratex.sty
+                ├── cuzassignment.cls
+                ├── cuzbase.cls
+                ├── cuzopening.cls
+                ├── cuzreview.cls
+                ├── cuzthesis.cfg
+                └── cuzthesis.cls
+        \end{verbatim}
+    \end{center}
+    \endgroup
+
+    这种目录结构设计遵循了关注点分离的原则，将内容、样式和配置分开，使得用户可以专注于内容创作，而不必过多关注格式和排版细节。下面将详细介绍各个文件夹和关键文件的功能和用途。
+
+    \subsection{主文档 (cuzthesis.tex)}\label{sub:cuzthesis}
+
+    cuzthesis.tex 是整个论文的主文档，它设计和规划了论文的整体框架，通过阅读这个文件可以了解整个论文的结构和组织方式。主文档主要负责以下几个方面：
+
+    \begin{itemize}
+        \item \textbf{文档类声明}：指定使用 cuzthesis 文档类及其选项，如单面/双面打印、页眉页脚样式等。
+        \item \textbf{宏包加载}：加载论文所需的各种宏包，如 artratex.sty、artracom.sty 等。
+        \item \textbf{文档结构组织}：通过 \verb|\input| 命令导入各个章节文件，组织论文的整体结构。
+        \item \textbf{特殊页面生成}：生成封面、声明页、目录等特殊页面。
+    \end{itemize}
+
+    一般情况下，用户只需要根据需要修改文档类选项和宏包选项，无需修改文档的整体结构。如果需要添加或删除章节，只需在主文档中添加或注释相应的 \verb|\input| 命令即可。
+
+    \subsection{编译脚本 (scripts)}\label{sub:scripts}
+
+    为了简化 \LaTeX{} 文档的编译过程，模板在 scripts 目录下提供了编译脚本，支持 Windows 和 Linux/macOS 系统：
+
+    \begin{itemize}
+        \item \textbf{Windows (run.bat)}：位于 scripts 目录下，双击此批处理文件可以一键编译生成 PDF 文档。此脚本的主要目的是帮助不熟悉 \LaTeX{} 编译过程的初学者快速上手。\textbf{注意：请勿通过邮件传播和接收此脚本，以防范 DOS 脚本的潜在安全风险。}
+
+        \item \textbf{Linux/macOS (run.sh)}：位于 scripts 目录下，在终端中运行以下命令：
+              \begin{itemize}
+                  \item \verb|./scripts/run.sh -xa cuzthesis.tex|：执行完整编译流程，生成最终 PDF 文档
+                  \item \verb|./scripts/run.sh -x cuzthesis.tex|：执行快速编译模式，适用于内容修改但无新引用的情况
+              \end{itemize}
+
+              其中，第一个参数指定编译模式（x 表示使用 \hologo{XeLaTeX}，a 表示使用 \hologo{BibTeX}），第二个参数指定要编译的文件名（包含 .tex 扩展名）。
+    \end{itemize}
+
+    \subsubsection{编译模式说明}
+
+    \begin{itemize}
+        \item \textbf{完整编译}：执行 \verb|xelatex + bibtex + xelatex + xelatex| 编译流程，确保所有交叉引用、目录、参考文献等都正确生成。首次编译或添加新引用时应使用此模式。
+
+        \item \textbf{快速编译}：仅执行一次 \verb|xelatex| 编译，适用于仅修改文本内容而未添加新引用的情况，可大幅减少编译时间。
+    \end{itemize}
+
+    对于使用集成开发环境（如 VS Code、TeXstudio 等）的用户，可以配置编辑器使用相同的编译流程，无需依赖这些脚本。
+
+    \subsection{缓存目录 (cache)}\label{sub:cache}
+
+    cache 文件夹是用于存放编译过程中生成的中间文件和最终 PDF 文档的目录。使用专门的缓存目录有以下几个优点：
+
+    \begin{itemize}
+        \item \textbf{保持工作空间整洁}：将大量的临时文件（如 .aux、.log、.toc 等）集中存放，避免它们与源文件混杂在一起，使项目目录结构更加清晰。
+
+        \item \textbf{便于清理}：需要清理临时文件时，只需删除 cache 目录中的内容，而不必担心误删源文件。
+
+        \item \textbf{提高工作效率}：整洁的工作环境有助于提高工作效率和心情，特别是在长期编写大型文档时。
+    \end{itemize}
+
+    需要注意的是，如果不使用提供的编译脚本，而是直接通过 \LaTeX{} 编译器或编辑器编译文档，则临时文件会生成在当前工作目录中，而不是 cache 目录中。在这种情况下，可以考虑使用编辑器的清理功能或手动清理临时文件。
+
+    \subsection{样式文件 (styles)}\label{sub:styles}
+
+    styles 文件夹包含 cuzthesis 文档类的定义文件和配置文件，这些文件控制论文的整体格式和样式。这部分主要由模板开发者维护，一般用户无需修改。但了解这些文件的功能有助于在需要时进行有针对性的定制。
+
+    \begin{itemize}
+        \item \textbf{cuzthesis.cls}：文档类定义文件，是整个模板的核心。它定义了论文的基本格式，包括页面布局、字体设置、章节样式、页眉页脚等。该文件基于标准的 \LaTeX{} 文档类（如 book、report 等）进行扩展，添加了符合浙江传媒学院学位论文要求的特定格式。
+
+        \item \textbf{cuzthesis.cfg}：文档类配置文件，包含各种常量标签和配置信息，如论文类型名称、学位级别、学校名称等。将这些配置信息单独放在一个文件中，便于在不修改核心文档类的情况下进行定制。
+
+        \item \textbf{artratex.sty}：常用宏包及文档设定文件，负责加载论文所需的各种宏包，并设置参考文献样式、文献引用样式、页眉页脚等。这些功能通常具有开关选项，可以在主文档中通过以下命令进行启用或禁用：
+
+              \path{\usepackage[options]{artratex}}
+
+              其中 options 可以是 numbers（顺序编码制）、super（上标顺序编码制）、authoryear（著者-出版年制）等。
+
+        \item \textbf{artracom.sty}：自定义命令文件，包含各种自定义的命令和环境，如矢量符号、张量符号、特殊环境等。这是添加新命令和宏包的推荐位置，可以在不修改核心文档类的情况下扩展功能。
+    \end{itemize}
+
+    如果需要更新模板，通常只需替换这些样式文件即可，而不必修改论文的内容文件。对于有特殊排版需求的用户，可以在了解这些文件的基础上进行有针对性的修改，但建议在修改前备份原始文件，并详细记录所做的更改。
+
+    \subsection{源文件目录 (src)}\label{sub:src}
+
+    src 目录包含论文的所有源文件，是用户在撰写论文时主要关注和修改的位置。该目录采用模块化的结构，将不同类型的内容分别放在不同的子目录中，使得整个论文结构更加清晰。
+
+    \subsubsection{公共文件 (common)}\label{subsub:common}
+
+    论文信息分为项目级共享信息和论文专属信息。项目级共享信息位于 src/common/project-metadata.tex；论文专属配置位于 src/thesis/common/initialization.tex：
+
+    \begin{itemize}
+        \item \textbf{project-metadata.tex}：维护任务书、开题报告、文献综述和论文共用的题目、作者、学号、指导教师、专业、学院等项目事实。\item \textbf{initialization.tex}：维护论文专属配置，如密级、研究方向、学位类别、声明日期、签名图片和 AI 声明信息。
+    \end{itemize}
+
+    \subsubsection{论文内容 (thesis)}\label{subsub:thesis}
+
+    thesis 目录包含论文的主体内容，按照论文的结构分为三个子目录：
+
+    \begin{itemize}
+        \item \textbf{frontmatter}：前置部分，包含摘要等内容
+            \begin{itemize}
+                \item \textbf{abstracts.tex}：中英文摘要，包括关键词
+            \end{itemize}
+
+        \item \textbf{mainmatter}：主体部分，包含论文的各个章节
+            \begin{itemize}
+                \item \textbf{mainbody.tex}：主体结构文件，用于组织和引用各个章节文件
+                \item \textbf{chapter\_introduction.tex}：绪论章节
+                \item \textbf{chapter\_literature.tex}：文献综述章节
+                \item \textbf{chapter\_design.tex}：设计与实现章节
+                \item \textbf{chapter\_guidance.tex}：使用指南章节
+                \item \textbf{chapter\_conclusions.tex}：结论与展望章节
+            \end{itemize}
+
+        \item \textbf{backmatter}：后置部分，包含致谢和附录等内容
+            \begin{itemize}
+                \item \textbf{acknowledgement.tex}：致谢内容
+                \item \textbf{appendices.tex}：附录内容，如源代码、数据表格等
+            \end{itemize}
+    \end{itemize}
+
+    \begin{leftbar}
+        \noindent\textbf{注意：}所有文件都必须采用 UTF-8 编码，否则编译后将出现乱码。在开始写作时，可以只在 mainbody.tex 中引用当前正在编写的章节，以加快编译速度；当论文完成后，再引用所有章节进行完整编译。
+    \end{leftbar}
+
+    \subsection{图片目录 (figures)}\label{sub:figures}
+
+    figures 目录用于存放论文中所需的各种图片和媒体文件。合理组织和管理图片文件对于保持论文的整洁和提高工作效率非常重要。
+
+    \subsubsection{支持的图片格式}\label{subsub:image-formats}
+
+    模板支持以下几种常见的图片格式：
+    \begin{itemize}
+        \item \textbf{.pdf}：适用于矢量图，如流程图、框架图、模块图等
+        \item \textbf{.png}：适用于位图，特别是需要透明背景的图片
+        \item \textbf{.jpg}：适用于照片等不需要透明背景的位图
+    \end{itemize}
+
+    其中，cuz\_logo.png 是浙江传媒学院的校徽文件，用于创建论文封面。
+
+    \subsubsection{图片管理建议}\label{subsub:image-management}
+
+    \begin{leftbar}
+        \noindent\textbf{图片格式选择建议：}
+        \begin{itemize}
+            \item 对于流程图、框架图、模块图等结构性图形，建议使用矢量格式（.pdf），以保证在任何缩放比例下都能清晰显示。
+            \item 对于屏幕截图、界面展示等，建议使用 .png 格式，特别是当需要透明背景时。
+            \item 对于照片等真实图像，可以使用 .jpg 格式以节省空间。
+            \item 原则上，能用矢量图的尽量不要用位图，以保证论文的专业性和清晰度。
+        \end{itemize}
+
+        \noindent\textbf{图片组织建议：}
+        \begin{itemize}
+            \item 不建议为各章节图片创建子目录，即使图片众多，只要采用合理的命名规则，也能方便查找。
+            \item 图片命名可以采用"章节\_内容\_序号"的方式，如"intro\_framework\_1.pdf"，这样可以直观地了解图片的归属和内容。
+            \item 对于需要多次修改的图片，建议保留原始文件（如 .ai、.psd、.vsdx 等）在单独的目录中，以便日后修改。
+        \end{itemize}
+    \end{leftbar}
+
+    \subsection{参考文献目录 (bibliography)}\label{sub:bibliography}
+
+    bibliography 目录用于存放参考文献相关的文件，包括参考文献数据库和样式文件。参考文献是学术论文的重要组成部分，正确管理和引用参考文献对于提高论文的学术性和可信度至关重要。
+
+    \subsubsection{文件说明}\label{subsub:bibliography-files}
+
+    \begin{itemize}
+        \item \textbf{references.bib}：参考文献数据库文件，用于存储所有引用文献的详细信息，如作者、标题、出版年份、期刊名称等。这是一个纯文本文件，采用 \hologo{BibTeX} 格式，可以使用文本编辑器或专门的参考文献管理软件（如 JabRef、Zotero、Mendeley 等）进行编辑。
+
+        \item \textbf{gbt7714-plain.bst}：符合 GB/T 7714-2015 国标的参考文献样式文件，用于生成"著者-出版年"制的参考文献列表。
+
+        \item \textbf{gbt7714-unsrt.bst}：符合 GB/T 7714-2015 国标的参考文献样式文件，用于生成按引用顺序排列的参考文献列表。
+    \end{itemize}
+
+    这些样式文件由 \href{https://github.com/zepinglee/gbt7714-bibtex-style}{zepinglee} 开发，满足最新的中国国家标准 GB/T 7714-2015《信息与文献 参考文献著录规则》的要求。关于参考文献样式的详细问题，请查阅开发者提供的文档，并建议适当追踪其更新。
+
+    \subsubsection{参考文献管理建议}\label{subsub:bibliography-management}
+
+    \begin{leftbar}
+        \noindent\textbf{参考文献收集与管理：}
+        \begin{itemize}
+            \item 使用专业的参考文献管理软件（如 JabRef、Zotero、Mendeley 等）可以大大简化参考文献的收集、组织和引用过程。
+            \item 从学术搜索引擎（如 Google Scholar、百度学术等）导出 \hologo{BibTeX} 格式的引用信息，可以避免手动输入错误。
+            \item 定期备份 references.bib 文件，以防数据丢失。
+        \end{itemize}
+
+        \noindent\textbf{\hologo{BibTeX} 条目命名规范：}
+        \begin{itemize}
+            \item 英文文献建议使用"第一作者姓氏+年份+首词"的格式，如"smith2020analysis"。
+            \item 中文文献建议使用"第一作者拼音+年份+首词拼音"的格式，如"zhang2019yanjiu"。
+            \item 保持命名的一致性和可读性，避免使用特殊字符和空格。
+        \end{itemize}
+    \end{leftbar}
+
+    \section{排版元素}\label{sec:elements}
+
+    学位论文中的排版元素有很多，本模板无法逐一介绍，只就公式、图表等几种常用的排
+    版元素的用法及注意事项简要说明如下，详细用法请参考相应资料。
+
+    \subsection{数学公式}\label{sub:equations}
+
+    比如Navier-Stokes方程，如式\eqref{eq:ns}和式\eqref{eq:ns-}所示：
+    \begin{equation}
+        \label{eq:ns}
+        \begin{cases}
+            \frac{\partial \rho}{\partial t} + \nabla\cdot(\rho\Vector{V}) = 0 \ \mathrm{times\ font\ test}                                            \\
+            \frac{\partial (\rho\Vector{V})}{\partial t} + \nabla\cdot(\rho\Vector{V}\Vector{V}) = \nabla\cdot\Tensor{\sigma} \ \text{times font test} \\
+            \frac{\partial (\rho E)}{\partial t} + \nabla\cdot(\rho E\Vector{V}) = \nabla\cdot(k\nabla T) + \nabla\cdot(\Tensor{\sigma}\cdot\Vector{V})
+        \end{cases}
+    \end{equation}
+    \begin{equation}
+        \label{eq:ns-}
+        \frac{\partial }{\partial t}\int\limits_{\Omega} u \, \mathrm{d}\Omega + \int\limits_{S} \unitVector{n}\cdot(u\Vector{V}) \, \mathrm{d}S = \dot{\phi}
+    \end{equation}
+
+    数学公式常用命令请见
+    \href{https://en.wikibooks.org/wiki/LaTeX/Mathematics}{WiKibook
+        Mathematics}。 artracom.sty中对一些常用数据类型如矢量矩阵等进行了封装，这样
+    的好处是如有一天需要修改矢量的显示形式，只需单独修改artracom.sty中的矢量定义
+    即可实现全文档的修改。
+
+    \subsection{表格}\label{sub:tables}
+
+    请见表~\ref{tab:sample}。制表的更多范例，请见
+    \href{https://en.wikibooks.org/wiki/LaTeX/Tables}{WiKibook Tables}。
+    \begin{table}[!htbp]
+        \caption[样表]{这是一个样表。}
+        \label{tab:sample}
+        \centering
+        \smaller[1]
+        \begin{tabular}{r|cccccccc}
+            \toprule
+            \textbf{行数} & \multicolumn{8}{c}{\textbf{这是一个跨列居中标题}} \\
+            %\cline{2-9}% partial hline from column i to column j
+            \midrule
+            第1行 & $1$ & $2$ & $3$ &$4$ & $5$ & $6$ & $7$ & $8$ \\
+            第2行 & $1$ & $2$ & $3$ &$4$ & $5$ & $6$ & $7$ & $8$ \\
+            第3行 & $1$ & $2$ & $3$ &$4$ & $5$ & $6$ & $7$ & $8$ \\
+            第4行 & $1$ & $2$ & $3$ &$4$ & $5$ & $6$ & $7$ & $8$ \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \subsection{图片}\label{sub:images}
+
+    一图胜千言，图片的插入在论文中往往能起到点睛的作用。在插入图片时，须在正文中
+    加以引用，并配上相应的解释说明。同时，应将代码放置在引用处的后方合适位置（勿
+    相距甚远）。论文中图片的插入通常分为单图和多图，下面分别加以介绍：
+
+    单图插入：假设插入名为\verb|cuz_logo.png|（后缀可以为.jpg、.png、.pdf，下
+    同）的图片，其效果如图~\ref{fig:cuz_logo}。注意，应在图的下方给出图例
+    （\verb|\caption|）。
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.5\textwidth]{cuz_logo}
+        \caption[浙传校徽]{浙传校徽，同时测试一下一个很长的标题，比如这真的是一个很长很长很长很长很长很长很长很长的标题。}
+        \label{fig:cuz_logo}
+    \end{figure}
+
+    若插图的空白区域过大，以图片\verb|shock_cyn|为例，自动裁剪如图
+    ~\ref{fig:shock_cyn}。
+    \begin{figure}[h]
+        \centering
+        % trim option's parameter order: left bottom right top
+        \includegraphics[trim = 30mm 0mm 30mm 0mm, clip, width=0.40\textwidth]{shock_cyn}
+        \caption[激波圆柱作用]{激波圆柱作用。}
+        \label{fig:shock_cyn}
+    \end{figure}
+
+    % 多图的插入如图~\ref{fig:oaspl}，多图不应在子图中给文本子标题，只要给序号，并
+    % 在主标题中进行引用说明。
+    % \begin{figure}[h]
+    %     \centering
+    %     \begin{subfigure}[b]{0.35\textwidth}
+    %         \includegraphics[width=\textwidth]{oaspl_a}
+    %         \caption{}
+    %         \label{fig:oaspl_a}
+    %     \end{subfigure}%
+    %     ~% add desired spacing
+    %     \begin{subfigure}[b]{0.35\textwidth}
+    %         \includegraphics[width=\textwidth]{oaspl_b}
+    %         \caption{}
+    %         \label{fig:oaspl_b}
+    %     \end{subfigure}
+    %     \begin{subfigure}[b]{0.35\textwidth}
+    %         \includegraphics[width=\textwidth]{oaspl_c}
+    %         \caption{}
+    %         \label{fig:oaspl_c}
+    %     \end{subfigure}%
+    %     ~% add desired spacing
+    %     \begin{subfigure}[b]{0.35\textwidth}
+    %         \includegraphics[width=\textwidth]{oaspl_d}
+    %         \caption{}
+    %         \label{fig:oaspl_d}
+    %     \end{subfigure}
+    %     \caption[总声压级]{总声压级。(a) 这是子图说明信息，(b) 这是子图说明信息，(c) 这是子图说明信息，(d) 这是子图说明信息。}
+    %     \label{fig:oaspl}
+    % \end{figure}
+
+    \subsection{算法}\label{sub:algorithms}
+
+    算法环境在浙传毕设论文官方Word模板中未作明确要求，故暂采用通用样式，如算法
+    \ref{alg:euclid}所示，详细使用方法请参见文档
+    \href{https://ctan.org/pkg/algorithmicx?lang=en}{algorithmicx}。
+
+    \begin{algorithm}[h]
+        \small
+        \caption{Euclid算法}\label{alg:euclid}
+        \begin{algorithmic}[1]
+            \Procedure{Euclid}{$a,b$}\Comment{$a$与$b$的最大公约数}
+            \State $r\gets a\bmod b$
+            \While{$r\not=0$}\Comment{若$r$为0则可跳出循环并返回答案}
+            \State $a\gets b$
+            \State $b\gets r$
+            \State $r\gets a\bmod b$
+            \EndWhile\label{euclidendwhile}
+            \State \textbf{return} $b$\Comment{最大公约数为$b$}
+            \EndProcedure
+        \end{algorithmic}
+    \end{algorithm}
+
+    \subsection{代码段}\label{sub:listings}
+
+    在正文中引用一段代码，可使用lstlisting设置代码环境。本模板的代码环境默认配置
+    在artratex.sty，搜索关键字“\verb|\lstset|”即可找到相应配置。
+
+    观察代码段~\ref{code:samp-code}，结合前述图表设置，试图理解代码环境的编写。
+
+    % \begin{lstlisting}[
+    %         language=C++,
+    %         label=code:samp-code,
+    %         caption=一段Chromium的源代码
+    %     ]
+    %     // Start tasks to take all the threads and block them.
+    %     const int kNumBlockTasks = static_cast<int>(kNumWorkerThreads);
+    %     for (int i = 0; i < kNumBlockTasks; ++i) {
+    %         EXPECT_TRUE(pool()->PostWorkerTask(
+    %             FROM_HERE,
+    %             base::Bind(&TestTracker::BlockTask, tracker(), i, &blocker)));
+    %     }
+    %     tracker()->WaitUntilTasksBlocked(kNumWorkerThreads);
+
+    %     // Setup to open the floodgates from within Shutdown().
+    %     SetWillWaitForShutdownCallback(
+    %         base::Bind(&TestTracker::PostBlockingTaskThenUnblockThreads,
+    %                     scoped_refptr<TestTracker>(tracker()), pool(), &blocker,
+    %                     kNumWorkerThreads));
+    %     pool()->Shutdown(kNumWorkerThreads + 1);
+
+    %     // Ensure that the correct number of tasks actually got run.
+    %     tracker()->WaitUntilTasksComplete(static_cast<size_t>(kNumWorkerThreads + 1));
+    %     tracker()->ClearCompleteSequence();
+    % \end{lstlisting}
+    \begin{listing}[H]
+        \centering
+        \caption{一段Chromium的源代码}
+        \label{code:samp-code}
+        \begin{cppcode}
+            // Start tasks to take all the threads and block them.
+            const int kNumBlockTasks = static_cast<int>(kNumWorkerThreads);
+            for (int i = 0; i < kNumBlockTasks; ++i) {
+                EXPECT_TRUE(pool()->PostWorkerTask(
+                    FROM_HERE,
+                    base::Bind(&TestTracker::BlockTask, tracker(), i, &blocker)));
+            }
+            tracker()->WaitUntilTasksBlocked(kNumWorkerThreads);
+
+            // Setup to open the floodgates from within Shutdown().
+            SetWillWaitForShutdownCallback(
+                base::Bind(&TestTracker::PostBlockingTaskThenUnblockThreads,
+                            scoped_refptr<TestTracker>(tracker()), pool(), &blocker,
+                            kNumWorkerThreads));
+            pool()->Shutdown(kNumWorkerThreads + 1);
+
+            // Ensure that the correct number of tasks actually got run.
+            tracker()->WaitUntilTasksComplete(static_cast<size_t>(kNumWorkerThreads + 1));
+            tracker()->ClearCompleteSequence();
+        \end{cppcode}
+    \end{listing}
+
+    引用一两行代码，可以直接使用\texttt{verbatim}环境完成；若想调整环境中字体大
+    小，可先用\verb|\begingroup|和\verb|\endgroup|将其包住，后加入字体大小命令。
+    注意，此环境不会采取任何主动断行策略。
+
+    \begingroup
+    \small
+    \begin{verbatim}
+Error: Command failed: /bin/sh -c rsync -arvq --exclude cache
+--exclude .git
+    \end{verbatim}
+    \endgroup
+
+    \begin{leftbar}
+        \noindent\textbf{建议：}原则上，论文正文中应尽可能少出现工程代码片段，建
+        议每段代码不超过一页（半页以内尤佳），并在正文中配有相应解释说明；超过一
+        页的代码片段可拆分成多个模块（函数）分别列出并解释，若实在无法拆分，可将
+        其放到附录中。
+    \end{leftbar}
+
+    \subsection{参考文献引用}\label{sub:references}
+
+    参考文献引用过程以实例进行介绍，假设需要引用名为``Document Preparation
+    System''的文献，步骤如下：
+    \begin{enumerate}
+        \item 使用Google Scholar搜索Document Preparation System，在目标条目下点
+              击Cite，展开后选择Import into BibTeX打开此文章的\hologo{BibTeX}索
+              引信息，将它们copy添加到references.bib文件中（此文件位于
+              bibliography文件夹下）。
+        \item 索引第一行 \verb|@article{lamport1986document,|中
+              \verb|lamport1986document|即为此文献的label (\textbf{中文文献也必
+                  须使用英文label}，一般遵照：姓氏拼音+年份+标题第一字拼音的格式)，
+              想要在论文中索引此文献，有两种索引类型：
+              \begin{itemize}
+                  \item 文本类型：\verb|\citet{lamport1986document}|，正如此处所
+                        示\citet{lamport1986document};
+                  \item 括号类型：\verb|\citep{lamport1986document}|。正如此处所
+                        示\citep{lamport1986document}。
+              \end{itemize}
+              \textbf{多文献索引用须用英文逗号隔开}：
+              \begin{itemize}
+                  \item \verb|\citep{lamport1986document, chu2004tushu, chen2005zhulu}|，
+                        正如此处所示\citep{lamport1986document, chu2004tushu, chen2005zhulu}。
+              \end{itemize}
+    \end{enumerate}
+
+    更多例子如：\citet{walls2013drought}根据...的研究，首次提出...。其中关于
+    ...\citep{walls2013drought}，是当前中国...得到迅速发展的研究领域
+    \citep{chen1980zhongguo}。引用同一著者在同一年份出版的多篇文献时,在出版年份
+    之后用英文小写字母区别，如：\citep{yuan2012lana, yuan2012lanb,
+        yuan2012lanc}。同一处引用多篇文献时，按出版年份由近及远依次标注，中间用分号
+    分开，例如\citep{chen1980zhongguo, stamerjohanns2009mathml, hls2012jinji,
+        niu2013zonghe}。
+
+    使用著者-出版年制（authoryear）式参考文献样式时，中文文献必须在
+    \hologo{BibTeX}索引信息的\textbf{key} 域（请参考references.bib文件）填写作者
+    姓名的拼音，才能使得文献列表按照拼音排序。参考文献表中的条目（不排序号），先
+    按语种分类排列，语种顺序是：中文、日文、英文、俄文、其他文种。然后，中文按汉
+    语拼音字母顺序排列，日文按第一著者的姓氏笔画排序，西文和 俄文按第一著者姓氏
+    首字母顺序排列。如中\citep{niu2013zonghe}、日\citep{Bohan1928}、英
+    \citep{stamerjohanns2009mathml}、俄\citep{Dubrovin1906}。
+
+    不同文献样式和引用样式，如著者-出版年制（authoryear）、顺序编码制
+    （numbers）、上标顺序编码制（super）可在cuzthesis.tex中修改调用artratex.sty
+    的参数实现，如：
+    \begin{itemize}
+        \item \verb+\usepackage[numbers]{artratex}+ $\%$ 文本: Jones [1]; 括号: [1]
+        \item \verb+\usepackage[super]{artratex}+ $\%$ 文本: Jones 上标[1]; 括号: 上标[1]
+        \item \verb+\usepackage[authoryear]{artratex}+ $\%$ 文本: Jones (1995); 括号: (Jones, 1995)
+        \item \verb+\usepackage[alpha]{artratex}+ $\%$ 文本: 不可用; 括号: [Jon95]
+    \end{itemize}
+
+    当前文档的默认参考文献样式为\textbf{super}。在该模式下，若希望在特定位置将上
+    标改为嵌入式标，可使用：
+
+    \begin{itemize}
+        \item 文本类型：\verb|\citetns{lamport1986document,chen2005zhulu}|，正如此处
+              所示\citetns{lamport1986document,chen2005zhulu}；
+        \item 括号类型：\verb|\citepns{lamport1986document,chen2005zhulu}|；正如此处
+              所示\citepns{lamport1986document,chen2005zhulu}。
+    \end{itemize}
+
+    参考文献索引更为详细的信息，请见
+    \href{https://github.com/zepinglee/gbt7714-bibtex-style}{zepinglee} 和
+    \href{https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management}{WiKibook
+        Bibliography}。
+
+    % \nocite{*}
+
+    \section{现代 \LaTeX{} 功能}\label{sec:modern-latex}
+
+    \LaTeX{} 生态系统不断发展，提供了许多现代化的功能和宏包，可以大大提高论文的质量和写作效率。本节介绍一些现代 \LaTeX{} 功能的使用示例。
+
+    \subsection{TikZ 绘图}\label{sub:tikz}
+
+    TikZ 是一个强大的绘图工具，可以创建高质量的矢量图形。以下是一个简单的 TikZ 绘图示例，展示了一个流程图：
+
+    \begin{figure}[htbp]
+        \centering
+        \begin{tikzpicture}[
+            node distance=2cm,
+            box/.style={rectangle, draw, text width=3cm, text centered, minimum height=1cm, rounded corners},
+            arrow/.style={thick, ->, >=stealth}
+            ]
+
+            % 定义节点
+            \node[box] (start) {开始};
+            \node[box, below of=start] (input) {输入数据};
+            \node[box, below of=input] (process) {处理数据};
+            \node[box, below of=process] (output) {输出结果};
+            \node[box, below of=output] (end) {结束};
+
+            % 连接节点
+            \draw[arrow] (start) -- (input);
+            \draw[arrow] (input) -- (process);
+            \draw[arrow] (process) -- (output);
+            \draw[arrow] (output) -- (end);
+
+        \end{tikzpicture}
+        \caption{使用 TikZ 创建的简单流程图}
+        \label{fig:tikz-flowchart}
+    \end{figure}
+
+    TikZ 还可以绘制更复杂的图形，如数学图表、网络拓扑图、状态机等。详细用法请参考 TikZ 文档。
+
+    \subsection{Beamer 演示文稿}\label{sub:beamer}
+
+    Beamer 是一个用于创建演示文稿的 \LaTeX{} 文档类，可以生成高质量的 PDF 幻灯片。以下是一个简单的 Beamer 演示文稿示例：
+
+    \begin{listing}[htbp]
+        \caption{Beamer 演示文稿示例}
+        \label{code:beamer-example}
+        \begin{texcode}
+            \documentclass{beamer}
+            \usetheme{Madrid}
+            \usecolortheme{beaver}
+
+            \title{\LaTeX{} 演示文稿}
+            \author{张三}
+            \institute{浙江传媒学院}
+            \date{\today}
+
+            \begin{document}
+
+            \begin{frame}
+                \titlepage
+            \end{frame}
+
+            \begin{frame}{目录}
+                \tableofcontents
+            \end{frame}
+
+            \section{引言}
+
+            \begin{frame}{引言}
+                \begin{itemize}
+                    \item 第一点
+                    \item 第二点
+                    \item 第三点
+                \end{itemize}
+            \end{frame}
+
+            \section{方法}
+
+            \begin{frame}{方法}
+                \begin{enumerate}
+                    \item 步骤一
+                    \item 步骤二
+                    \item 步骤三
+                \end{enumerate}
+            \end{frame}
+
+            \end{document}
+        \end{texcode}
+    \end{listing}
+
+    Beamer 提供了多种主题和颜色方案，可以根据需要进行定制。
+
+    \subsection{Bib\LaTeX{} 参考文献管理}\label{sub:biblatex}
+
+    Bib\LaTeX{} 是一个现代化的参考文献管理工具，比传统的 \hologo{BibTeX} 提供了更多的功能和更灵活的定制选项。以下是使用 Bib\LaTeX{} 的示例：
+
+    \begin{listing}[htbp]
+        \caption{Bib\LaTeX{} 使用示例}
+        \label{code:biblatex-example}
+        \begin{texcode}
+            % 在导言区加载 biblatex 宏包
+            \usepackage[
+                backend=biber,
+                style=gb7714-2015,
+                sorting=nyt,
+                giveninits=true
+            ]{biblatex}
+
+            % 指定参考文献数据库
+            \addbibresource{references.bib}
+
+            % 在文档中引用文献
+            \cite{lamport1986document}
+            \textcite{chen1980zhongguo}
+            \parencite{stamerjohanns2009mathml}
+
+            % 在文档末尾打印参考文献列表
+            \printbibliography[title=参考文献]
+        \end{texcode}
+    \end{listing}
+
+    Bib\LaTeX{} 支持多种引用样式和参考文献格式，可以满足不同学科和期刊的要求。
+
+    \subsection{Markdown 与 \LaTeX{} 集成}\label{sub:markdown}
+
+    对于不熟悉 \LaTeX{} 的用户，可以使用 Markdown 编写内容，然后转换为 \LaTeX{}。Pandoc 是一个强大的文档转换工具，可以将 Markdown 转换为 \LaTeX{}。以下是一个简单的 Markdown 示例：
+
+    \begin{listing}[htbp]
+        \caption{Markdown 示例}
+        \label{code:markdown-example}
+        \begin{mdcode}
+            # 标题
+
+            ## 小标题
+
+            这是一段普通文本，包含**粗体**和*斜体*。
+
+            - 列表项 1
+            - 列表项 2
+            - 列表项 3
+
+            1. 有序列表项 1
+            2. 有序列表项 2
+            3. 有序列表项 3
+
+            > 这是一段引用文本。
+
+            ```python
+            def hello_world():
+                print("Hello, World!")
+            ```
+
+            [链接文本](https://example.com)
+
+            ![图片描述](image.png)
+        \end{mdcode}
+    \end{listing}
+
+    使用 Pandoc 将 Markdown 转换为 \LaTeX{} 的命令如下：
+
+    \begin{verbatim}
+pandoc -f markdown -t latex -o output.tex input.md
+    \end{verbatim}
+
+    \section{常见使用问题}\label{sec:qa}
+
+    \begin{itemize}
+        \item 模板每次发布前，都已在Windows，Linux，macOS系统上测试通过。下载模
+              板后，若编译出现错误，则请参考国科大模板附带的
+              \href{https://github.com/mohuangrui/ucasthesis/wiki}{\LaTeX{}知识
+                  小站} 中的
+              \href{https://github.com/mohuangrui/ucasthesis/wiki/%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97}{编
+                  译指南}。
+        \item 模板文档的编码为UTF-8编码。所有文件都必须采用UTF-8编码，否则编译后
+              生成的文档将出现乱码文本。若出现文本编辑器无法打开文档或打开文档乱
+              码的问题，请检查编辑器对UTF-8编码的支持。
+        \item 推荐选择 \hologo{XeLaTeX} 编译引擎编译中文文档。编译脚本的默认设定为
+              \hologo{XeLaTeX} 编译引擎。你也可以选择不使用脚本编译，如直接使用
+              \LaTeX{} 文本编辑器编译。注：\LaTeX{} 文本编辑器编译的默认设定为
+              \hologo{pdfLaTeX} 编译引擎，若选择 \hologo{XeLaTeX} 编译引擎，请进入
+              下拉菜单选择。为正确生成引用链接，需要进行全编译。由于
+              \hologo{LuaLaTeX} 编译引擎尚不成熟，故暂不推荐。
+        \item VS Code 中关于 \LaTeX{} 方面建议安装的插件：
+              \begin{itemize}
+                  \item \LaTeX{} Workshop：提供了绝大多数 \LaTeX{} 的
+                        辅助功能；
+                  \item Rewrap：可使用\verb|Alt+Q|进行硬换行（即自动重排段落使得
+                        每行不超过指定宽度）。
+              \end{itemize}
+              其他一些有用的插件有：
+              \begin{itemize}
+                  \item Git Graph；以更形象的方式查看Git提交记录，并可做出一些简
+                        单Git操作；
+                  \item gitignore：对.gitignore文件进行操作；
+                  \item Markdown Preview Enhanced：提供了Markdown语法支持与预
+                        览。
+              \end{itemize}
+        \item 设置文档样式: 在artratex.sty中搜索关键字定位相应命令，然后修改：
+              \begin{itemize}
+                  \item 正文行距：启用和设置 \verb|\linespread{1.5}|，默认1.5倍
+                        行距。
+                  \item 参考文献行距：修改 \verb|\setlength{\bibsep}{0.0ex}|
+                  \item 目录显示级数：修改 \verb|\setcounter{tocdepth}{2}|
+                  \item 文档超链接的颜色及其显示：修改 \verb|\hypersetup|
+              \end{itemize}
+        \item 文档内字体切换方法：
+              \begin{itemize}
+                  \item 宋体：浙传论文模板cuzthesis 或 \textrm{浙传论文模板
+                            cuzthesis}
+                  \item 粗宋体：{\bfseries 浙传论文模板cuzthesis} 或 \textbf{浙
+                            传论文模板cuzthesis}
+                  \item 黑体：{\sffamily 浙传论文模板cuzthesis} 或 \textsf{浙传
+                            论文模板cuzthesis}
+                  \item 粗黑体：{\bfseries\sffamily 浙传论文模板cuzthesis} 或
+                        \textsf{\bfseries 浙传论文模板cuzthesis}
+                  \item 仿宋：{\ttfamily 浙传论文模板cuzthesis} 或 \texttt{浙传
+                            论文模板cuzthesis}
+                  \item 粗仿宋：{\bfseries\ttfamily 浙传论文模板cuzthesis} 或
+                        \texttt{\bfseries 浙传论文模板cuzthesis}
+                  \item 楷体：{\itshape 浙传论文模板cuzthesis} 或 \textit{浙传论
+                            文模板cuzthesis}
+                  \item 粗楷体：{\bfseries\itshape 浙传论文模板cuzthesis} 或
+                        \textit{\bfseries 浙传论文模板cuzthesis}
+              \end{itemize}
+    \end{itemize}
+
+\end{cuzchapter}

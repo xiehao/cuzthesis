@@ -170,9 +170,13 @@
 \AtEndOfPackage{% class cfg loaded after package to make preamble commands take effect
     \makeatletter
     \InputIfFileExists{styles/cuzthesis.cfg}{}{}
-    % 若为硕士模式，追加加载硕士专属配置（覆盖本科默认值）
+    % 按学位类型加载专属配置；通用配置先加载，学位配置后加载。
     \ifcuz@master
         \InputIfFileExists{styles/cuzthesis-master.cfg}{}{}
+    \else
+        \ifcuz@bachelor
+            \InputIfFileExists{styles/cuzthesis-bachelor.cfg}{}{}
+        \fi
     \fi
     \makeatother
 }

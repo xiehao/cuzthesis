@@ -24,15 +24,52 @@
 
 ## 目录结构
 
-- `styles/`：文档类、通用宏包和学位类型配置；
-- `src/common/`：论文基本信息；
-- `src/thesis_bachelor/`：本科论文内容；
-- `src/thesis_master/`：硕士论文内容；
-- `bibliography/`：参考文献数据库和样式；
-- `figures/`：校徽及其他图片；
-- `scripts/`：构建和清理脚本。
+项目采用“项目级共享信息 + 多类毕业文档”的组织方式。任务书、开题报告、文献综述与学位论文处于同一层级；论文自身再按前置、正文、后置部分组织。
 
-本科和硕士内容目录目前仍分开保存，后续将按兼容优先的原则逐步统一为 `common/frontmatter/mainmatter/backmatter` 逻辑结构。
+```text
+src/
+├── common/                         # 跨文档共享的项目事实与命令
+│   ├── project-metadata.tex        # 题目、作者、导师、专业、学位层次等
+│   ├── commands.tex                # 确实跨文档使用的公共命令
+│
+├── thesis/                         # 学位论文
+│   ├── common/                     # 论文专属初始化和元信息
+│   ├── frontmatter/                # 前置部分
+│   │   ├── bachelor/
+│   │   └── master/
+│   ├── mainmatter/                 # 正文
+│   │   ├── bachelor/
+│   │   └── master/
+│   └── backmatter/                 # 后置部分
+│       ├── bachelor/
+│       └── master/
+│
+├── assignment/                     # 任务书
+├── opening/                        # 开题报告
+└── review/                          # 文献综述
+```
+
+其他顶层目录：
+
+- `styles/`：文档类、通用宏包和学位类型配置；
+- `bibliography/`：参考文献数据库和样式；
+- `figures/`：校徽、签名及其他图片；
+- `scripts/`：构建和清理脚本；
+- `tests/`：构建与回归测试。
+
+### 元信息分层
+
+- `src/common/project-metadata.tex`：跨文档共享的项目事实，包括中英文题目、作者、学号、指导教师、专业、班级、学院、毕业年份和学位层次。任务书、开题报告、文献综述和论文入口均加载它，避免重复填写。
+- `src/thesis/common/initialization.tex`：论文专属配置入口，只放密级、研究方向、学位类别、封面补充字段、原创性声明日期、签名图片和 AI 声明信息；它加载 `src/common/project-metadata.tex`。这里的 `initialization` 是实际使用的论文配置文件，不是旧路径兼容 wrapper。
+- 各类文档自身的内容仍放在对应目录中；文档特有日期或字段不应为了“共享”而塞入项目元信息。
+
+修改题目、作者或导师等项目事实时，编辑 `src/common/project-metadata.tex` 一处即可。硕士项目请将其中的 `\degree{学士}` 改为 `\degree{硕士}`；本科项目保持 `\degree{学士}`。
+
+### 旧路径清理
+
+目录迁移稳定后，已删除仅用于过渡的旧路径 wrapper（`src/frontmatter/`、`src/mainmatter/`、`src/backmatter/`、`src/thesis_bachelor/`、`src/thesis_master/`），以及旧的 `src/common/metadata.tex`、`src/common/initialization.tex` 兼容入口。新项目统一使用本节列出的正式路径。若已有个人论文工程仍引用这些旧路径，需要同步更新为 `src/thesis/` 下的新路径。
+
+本次 7.1 结构修订详见 `第七阶段-统一目录结构迁移与回归测试报告.md`。
 
 ## 编译环境
 
@@ -74,12 +111,13 @@ Windows 可使用 `scripts\\build.bat`，需要 XeLaTeX、latexmk 和 BibTeX 均
 
 ## 内容编辑
 
-- `src/common/initialization.tex`：填写论文题目、作者、导师、专业、培养单位等元信息；
-- `src/thesis_master/frontmatter/abstracts.tex`：硕士中英文摘要；
-- `src/thesis_master/mainmatter/`：硕士正文；
-- `src/thesis_master/backmatter/`：附录、科研成果和致谢；
-- `src/thesis_bachelor/`：本科论文各部分内容；
-- `bibliography/references.bib`：BibTeX 文献数据库。
+- `src/common/project-metadata.tex`：统一填写题目、作者、学号、导师、专业、学院、学位层次等跨文档共享信息；
+- `src/thesis/common/initialization.tex`：填写论文专属元信息；
+- `src/thesis/frontmatter/master/abstracts.tex`：硕士中英文摘要；
+- `src/thesis/mainmatter/master/mainbody.tex` 与 `src/thesis/mainmatter/master/chapters/`：硕士正文；
+- `src/thesis/backmatter/master/`：硕士附录、科研成果和致谢；
+- `src/thesis/frontmatter/bachelor/`、`src/thesis/mainmatter/bachelor/`、`src/thesis/backmatter/bachelor/`：本科对应内容；
+- `src/assignment/`、`src/opening/`、`src/review/`：任务书、开题报告和文献综述内容。
 
 ## 硕士论文后置部分（第六阶段）
 
@@ -138,13 +176,13 @@ Windows 可使用 `scripts\\build.bat`，需要 XeLaTeX、latexmk 和 BibTeX 均
 
 ### 研究成果与致谢
 
-- `src/thesis_master/backmatter/achievements.tex` 提供学术论文、专利、研究项目及获奖情况三个类别。只保留真实存在的成果类别，并按学校要求填写完整信息。
-- `src/thesis_master/backmatter/acknowledgement.tex` 提供致谢正文框架。可在环境内使用 `\acknowledgementdate{2026年12月}` 输出右对齐日期；不需要日期时删除该命令。
+- `src/thesis/backmatter/master/achievements.tex` 提供学术论文、专利、研究项目及获奖情况三个类别。只保留真实存在的成果类别，并按学校要求填写完整信息。
+- `src/thesis/backmatter/master/acknowledgement.tex` 提供致谢正文框架。可在环境内使用 `\acknowledgementdate{2026年12月}` 输出右对齐日期；不需要日期时删除该命令。
 
 ## 开发状态
 
 - 已完成：第二阶段构建与字体基础、第三阶段硕士核心结构、第四阶段本科声明修复与硕士版式精修、第五阶段目录与正文基础格式、第六阶段图表/公式/附录/索引/成果/致谢专项完善。
-- 尚待完成：硕士封面坐标级校准、参考文献后端及 GB/T 7714—2025 核验、统一目录迁移、跨平台完整构建与最终视觉验收。
+- 尚待完成：硕士封面坐标级校准、参考文献后端及 GB/T 7714—2025 核验、跨平台完整构建与最终视觉验收。
 - 本阶段的 smoke test 证明相关功能在当前 TeX Live + XeLaTeX 环境可编译，不等于学校最终格式验收通过。
 
 格式要求以学校正式发布的 Word 模板为依据；遇到模板未明确规定的事项，应先记录并确认，不应擅自推断。
