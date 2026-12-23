@@ -1,0 +1,9 @@
+% Capability test only: Biber + numeric-comp + superscript citation primitives.
+% This is NOT a GB/T 7714-2025 style compliance test.
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
+\addbibresource{tests/bibliography/gbt7714-2025-core.bib}
+\begin{document}
+普通数字引用的上标能力测试：中文文献\supercite{book-cn,article-cn}，英文文献\supercite{article-en}。
+\printbibliography
+\end{document}

@@ -1,0 +1,17 @@
+% Target acceptance test for the GB/T 7714-2025 BibTeX/natbib style.
+% Requires gbt7714 >= 2.2.0 (prefer current 3.x) and a working BibTeX executable.
+% The gbt7714 package itself configures the numeric citation presentation;
+% in current 3.x releases numeric citations are superscript by default.
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage[sort]{gbt7714}
+\gbtsetup{bibpunct=half}
+\bibliographystyle{gbt7714-2025-numeric}
+\begin{document}
+模板要求的上标方括号引用：中文单篇\cite{book-cn}；
+多篇排序、压缩与并列\cite{article-cn,article-en,conference-paper}；
+natbib 兼容命令\citep{article-cn,article-en}；
+带页码引用\cite[63]{article-en}；
+作者叙述式引用\citet{book-cn}。
+扩展资源\cite{dataset-example,software-example,webpage-example,preprint-example}。
+\bibliography{tests/bibliography/gbt7714-2025-core,tests/bibliography/gbt7714-2025-extended}
+\end{document}

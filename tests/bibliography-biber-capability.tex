@@ -1,0 +1,9 @@
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
+\addbibresource{tests/bibliography/gbt7714-2025-core.bib}
+\addbibresource{tests/bibliography/gbt7714-2025-extended.bib}
+\begin{document}
+核心文献测试\cite{book-cn,book-online,article-cn,article-en,conference-proceedings,conference-paper,report-online,thesis,patent,standard,inbook-chapter,newspaper,archive,electronic-resource}。
+扩展类型测试\cite{dataset-example,software-example,webpage-example,preprint-example}。
+\printbibliography
+\end{document}

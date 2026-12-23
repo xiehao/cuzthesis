@@ -1,0 +1,17 @@
+% Target acceptance test for the candidate GB/T 7714-2025 BibLaTeX style.
+% Requires a current biblatex-gb7714-2015 package containing gb7714-2025.bbx/cbx.
+% This file is expected to fail clearly if the 2025 style is not installed.
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage[
+  backend=biber,
+  style=gb7714-2025,
+  sorting=none,
+  gbpunctwidth=bylan
+]{biblatex}
+\addbibresource{tests/bibliography/gbt7714-2025-core.bib}
+\addbibresource{tests/bibliography/gbt7714-2025-extended.bib}
+\begin{document}
+模板要求的上标方括号引用：中文单篇\cite{book-cn}；多篇压缩与并列\cite{article-cn,article-en,conference-paper}；页码\cite[63]{article-en}。
+扩展资源\cite{dataset-example,software-example,webpage-example,preprint-example}。
+\printbibliography[heading=bibintoc,title={参考文献}]
+\end{document}
