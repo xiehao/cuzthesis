@@ -128,17 +128,9 @@ src/
 
 推荐使用 XeLaTeX，并安装较新的 TeX Live。命令行构建还需要 `latexmk` 和 `BibTeX`。若使用代码高亮等功能，还需按文档内容安装相应依赖（例如 Pygments）。
 
-### Linux 字体（当前开发默认）
+### Linux 字体说明
 
-为便于跨平台开发，Linux 环境暂时使用以下开源字体作为近似替代：
-
-- 中文衬线：Noto Serif CJK SC；
-- 中文无衬线：Noto Sans CJK SC；
-- 中文等宽：Noto Sans Mono CJK SC；
-- 西文衬线：优先 Times New Roman，缺失时使用 Liberation Serif；
-- 西文等宽：优先 Fira Mono，缺失时使用 DejaVu Sans Mono。
-
-这些字体只是开发测试替代品，不代表学校规定字体。正式提交前应根据学校最终规范配置字体，并检查 PDF 的实际字体嵌入情况。
+Linux 环境已还原为仓库原有字体配置：中文字体使用 `AdobeSongStd-Light`、`AdobeHeitiStd-Regular`、`AdobeKaitiStd-Regular`、`AdobeFangsongStd-Regular`（以及 `隶书`、`华文新魏`、`幼圆`），西文衬线使用 `Times New Roman`，西文等宽使用 `Fira Mono`。
 
 ### 命令行构建
 

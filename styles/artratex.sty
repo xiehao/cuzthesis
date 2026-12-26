@@ -250,16 +250,7 @@
     %\RequirePackage{unicode-math}% 另一种数学符号字体配置
     %\setmathfont{XITS Math}% STIX数学字体的完整符号集
     \newcommand*{\weibei}{\CJKfamily{zhwei}}% 添加魏碑字体定义
-    % 西文字体：优先使用 Times New Roman；Linux 开发环境使用开源兼容字体。
-    \IfFontExistsTF{Times New Roman}{%
-        \setmainfont{Times New Roman}%
-    }{%
-        \IfFontExistsTF{Liberation Serif}{%
-            \setmainfont{Liberation Serif}%
-        }{%
-            \ClassError{cuzthesis}{Neither Times New Roman nor Liberation Serif was found}{Install Times New Roman or Liberation Serif, or configure a font set.}%
-        }%
-    }%
+    \setmainfont{Times New Roman}% Times New Roman
     \ifwindows
         \renewcommand*{\lishu}{\CJKfamily{zhli}}% 修改Windows上隶书的定义
         \renewcommand*{\youyuan}{\CJKfamily{zhyou}}% 修改Windows上幼圆的定义
@@ -283,11 +274,9 @@
             Scale=MatchLowercase,
         ]% Fira Mono for all platforms
     \else
-        \IfFontExistsTF{Fira Mono}{%
-            \setmonofont{Fira Mono}[Scale=MatchLowercase]%%
-        }{%
-            \setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]%%
-        }%
+        \setmonofont{Fira Mono}[
+            Scale=MatchLowercase,
+        ]% 所有平台使用Fira Mono
         \ifmacosx
             \setCJKfamilyfont{zhli}{Baoli SC}[%
                 AutoFakeBold=4,
@@ -313,23 +302,42 @@
             \setsansfont{Helvetica}% Helvetica字体
         \fi
         \iflinux
-            % Linux 开发环境默认采用开源字体。它们仅作为近似替代，
-            % 正式提交前应按学校最终规范调整字体配置。
-            \newcommand*{\lishu}{\CJKfamily{zhli}}%
-            \newcommand*{\youyuan}{\CJKfamily{zhyou}}%
-            \setCJKfamilyfont{zhli}{Noto Serif CJK SC}[AutoFakeBold=4]%
-            \setCJKfamilyfont{zhwei}{Noto Sans CJK SC}[AutoFakeBold=4]%
-            \setCJKfamilyfont{zhyou}{Noto Sans CJK SC}[AutoFakeBold=4]%
-            \setCJKfamilyfont{cuzsong}{Noto Serif CJK SC}[AutoFakeBold=4]%
-            \setCJKfamilyfont{cuzhei}{Noto Sans CJK SC}[AutoFakeBold=4]%
-            \setCJKfamilyfont{cuzkai}{Noto Serif CJK SC}[AutoFakeBold=4]%
-            \renewcommand*{\songti}{\CJKfamily{cuzsong}}%
-            \renewcommand*{\heiti}{\CJKfamily{cuzhei}}%
-            \newcommand*{\kaiti}{\CJKfamily{cuzkai}}%
-            \setCJKmainfont{Noto Serif CJK SC}[AutoFakeBold=4]%
-            \setCJKsansfont{Noto Sans CJK SC}[AutoFakeBold=4]%
-            \setCJKmonofont{Noto Sans Mono CJK SC}%
-            \setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]%
+            \newcommand*{\lishu}{\CJKfamily{zhli}}% 在 Linux 上添加隶书定义
+            \newcommand*{\youyuan}{\CJKfamily{zhyou}}% 在 Linux 上添加幼圆定义
+            \setCJKfamilyfont{zhli}{隶书}[%
+                % \setCJKfamilyfont{zhli}{方正隶书_GBK}[%
+                AutoFakeBold=4,
+            ]%
+            \setCJKfamilyfont{zhwei}{华文新魏}[%
+                % \setCJKfamilyfont{zhwei}{方正魏碑_GBK}[%
+                AutoFakeBold=4,
+            ]%
+            \setCJKfamilyfont{zhyou}{幼圆}[%
+                AutoFakeBold=4,
+            ]%
+            \setCJKfamilyfont{adobesongti}{AdobeSongStd-Light}[%
+                AutoFakeBold=4,
+                ItalicFont=AdobeKaitiStd-Regular,
+            ]%
+            \renewcommand*{\songti}{\CJKfamily{adobesongti}}%
+            \setCJKfamilyfont{adobeheiti}{AdobeHeitiStd-Regular}[%
+                AutoFakeBold=4,
+            ]%
+            \renewcommand*{\heiti}{\CJKfamily{adobeheiti}}%
+            \setCJKfamilyfont{adobekaiti}{AdobeKaitiStd-Regular}[%
+                AutoFakeBold=4,
+            ]%
+            \newcommand*{\kaiti}{\CJKfamily{adobekaiti}}%
+            \setCJKmainfont{AdobeSongStd-Light}[%
+                AutoFakeBold=4,
+                ItalicFont=AdobeKaitiStd-Regular,
+            ]
+            \setCJKsansfont{AdobeHeitiStd-Regular}[%
+                AutoFakeBold=4,
+            ]%
+            \setCJKmonofont{AdobeFangsongStd-Regular}[%
+                AutoFakeBold=4,
+            ]%
         \fi
     \fi
     % Ensure optional decorative CJK families have a safe fallback on platforms
