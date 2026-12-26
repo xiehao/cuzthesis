@@ -84,6 +84,10 @@
 \newif\ifartx@super \artx@superfalse
 \newif\ifartx@authoryear \artx@authoryearfalse
 \newif\ifartx@alpha \artx@alphafalse
+\newif\ifartx@gbttwofive \artx@gbttwofivefalse
+\DeclareOption{gbt2025}{% 使用 GB/T 7714-2025 BibTeX 专用样式（需 gbt7714 >= 2.2）
+    \artx@gbttwofivetrue
+}
 \DeclareOption{numbers}{%
     \artx@numberstrue
     \artx@superfalse
@@ -339,12 +343,23 @@
 %- Bibtex处理器 + natbib包
 \ifartx@bibtex%
     \ifartx@numbers% 启用数字引用样式
-        \ifartx@super% 启用上标引用样式
-            \RequirePackage[square,comma,super,sort&compress]{natbib}% 上标方括号
+        \ifartx@gbttwofive
+            % gbt7714 v3.x 默认即为上标方括号引用；切勿传入旧版兼容选项 super（会触发 v3.0.1 内部 \foo  bug）
+            \RequirePackage[sort]{gbt7714}%
+            \ifartx@super
+                \gbtsetup{bibpunct=half}%
+            \else
+                \gbtsetup{bibpunct=half,inline=true}%
+            \fi
+            \bibliographystyle{gbt7714-2025-numeric}%
         \else
-            \RequirePackage[square,comma,numbers,sort&compress]{natbib}% 方括号
+            \ifartx@super% 启用上标引用样式
+                \RequirePackage[square,comma,super,sort&compress]{natbib}% 上标方括号
+            \else
+                \RequirePackage[square,comma,numbers,sort&compress]{natbib}% 方括号
+            \fi
+            \bibliographystyle{bibliography/gbt7714-unsrt}% 数字方案
         \fi
-        \bibliographystyle{bibliography/gbt7714-unsrt}% 数字方案
     \fi
     \ifartx@authoryear% 启用作者年份引用样式
         \RequirePackage{natbib}% 作者年份引用模式

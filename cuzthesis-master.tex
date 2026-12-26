@@ -28,7 +28,7 @@
 % 5. 在 src/thesis/mainmatter/master/ 目录下编写各章节内容
 % 6. 使用 ./scripts/run.sh -xa cuzthesis-master.tex 命令编译论文
 %
-\documentclass[singlesided,cuzhdr,master]{styles/cuzthesis}%
+\documentclass[cuzhdr,master]{styles/cuzthesis}%
 
 %->> 文档类选项说明
 %---------------------------------------------------------------------------%
@@ -57,7 +57,7 @@
 %->> 文档设置
 %---------------------------------------------------------------------------%
 % artratex 宏包提供了多种文档设置选项，用于控制参考文献、图表、数学等功能
-\usepackage[super,list,table,tikz]{styles/artratex}% 文档设置
+\usepackage[super,list,table,tikz,gbt2025]{styles/artratex}% 文档设置（硕士启用 GB/T 7714-2025 BibTeX 专用样式）
 
 % artracom 宏包提供了用户自定义命令，如数学符号、向量表示等
 \usepackage{styles/artracom}% 用户自定义命令
@@ -112,11 +112,16 @@
 \input{src/thesis/frontmatter/master/abstracts}
 
 % 生成目录、图目录和表目录；三者均写入总目录。
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\contentsname}
 \tableofcontents
 \clearpage
+\phantomsection
 \addcontentsline{toc}{chapter}{\listfigurename}
 \listoffigures
 \clearpage
+\phantomsection
 \addcontentsline{toc}{chapter}{\listtablename}
 \listoftables
 % \listoflistings % 代码目录（可选）
@@ -137,9 +142,8 @@
 % 添加参考文献到目录和书签
 \intotoc{\bibname}
 
-% 参考文献暂沿用现有 BibTeX/natbib 接口；待完成 biblatex+biber 迁移后再切换。
-% 当前阶段可暂时注释以下两行，避免将未验证的文献后端混入核心版式改造。
-% \bibliography{bibliography/references}
+% 参考文献采用 GB/T 7714-2025 BibTeX 专用样式（暂不使用 biber）
+\bibliography{bibliography/references}
 
 % 设置为附录模式（章节编号变为"附录A"等格式）
 \appendix
