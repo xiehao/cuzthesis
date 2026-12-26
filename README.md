@@ -8,21 +8,72 @@
 
 当前版本仍处于改造阶段：本科模板已有较完整的实现；硕士模板的封面、声明、摘要和正文格式正在逐步对照学校 Word 模板完善。请勿将当前硕士输出视为学校最终验收版。
 
-## 文档类型选项
+## 文档类型与格式使用说明（本科 / 硕士）
+
+本模板通过文档类选项在**同一套 `cuzthesis` 文档类**下切换本科与硕士格式；博士选项目前仅保留接口占位，尚未实现博士格式。
+
+### 1. 文档类选项
 
 ```latex
-% 本科
-\documentclass[bachelor]{styles/cuzthesis}
+% 本科毕业论文（默认，保持原有版式不变）
+\documentclass[singlesided,cuzhdr,bachelor]{styles/cuzthesis}
 
-% 学术硕士
-\documentclass[master,academic]{styles/cuzthesis}
+% 学术硕士学位论文（默认双面打印 doublesided，奇偶页页眉不同）
+\documentclass[cuzhdr,master,academic]{styles/cuzthesis}
 
-% 专业硕士
-\documentclass[master,professional]{styles/cuzthesis}
+% 专业硕士学位论文（默认双面打印 doublesided，奇偶页页眉不同）
+\documentclass[cuzhdr,master,professional]{styles/cuzthesis}
+
+% 专业硕士 + 使用了生成式 AI 工具（输出“使用人工智能工具的声明”）
+\documentclass[cuzhdr,master,professional,ai=used]{styles/cuzthesis}
+
+% 不输出 AI 声明页
+\documentclass[cuzhdr,master,academic,ai=none]{styles/cuzthesis}
 
 % 博士：仅占位，格式尚未实现
 \documentclass[doctor]{styles/cuzthesis}
 ```
+
+常用控制选项：
+
+| 选项 | 说明 | 默认值 |
+| --- | --- | --- |
+| `bachelor` / `master` / `doctor` | 切换学位层次（`doctor` 为占位） | `bachelor` |
+| `academic` / `professional` | 切换硕士学位类别（仅 `master` 生效） | `academic` |
+| `singlesided` / `doublesided` / `printcopy` | 单面 / 双面 / 印刷装订版式 | 本科 `singlesided`；硕士 `doublesided` |
+| `cuzhdr` | 启用浙江传媒学院样式页眉页脚 | 关闭（主入口已启用） |
+| `ai=none` / `unused` / `used` | 控制 AI 工具使用声明页 | 本科 `none`；硕士 `unused` |
+| `blinded` | 盲审模式（隐藏校徽与作者信息） | 关闭 |
+
+### 2. 本科与硕士格式主要差异
+
+| 项目 | 本科（`bachelor`） | 硕士（`master`） |
+| --- | --- | --- |
+| 入口文件 | `cuzthesis-bachelor.tex` | `cuzthesis-master.tex` |
+| 封面命令 | `\maketitle` | `\makeoutercover` + `\makeinnercover` |
+| 声明页 | 单页郑重声明 | 原创性声明 + 版权授权书（同页）+ AI 声明（另页） |
+| 前置页码 | 沿用原本科格式 | 大写罗马数字（`I, II, III...`），连续排页 |
+| 页眉页脚 | 左/右对称页眉页脚 | 双面时居中：奇数页为中文题目，偶数页为“浙江传媒学院学术/专业硕士学位论文”；页脚居中页码 |
+| 目录与后置标题 | 沿用原本科格式 | `目 录`、`图目录`、`表目录` 为小二黑体居中；目录一级条目加粗；`参考文献`、`附录`、`索引`、`攻读学位期间取得的研究成果`、`致谢` 为黑体 |
+| 参考文献样式 | 默认 `natbib` + `bibliography/gbt7714-unsrt` | `artratex` 传入 `gbt2025`（`gbt7714` v3.x + `gbt7714-2025-numeric`，暂不使用 `biber`） |
+
+### 3. 宏包选项（`styles/artratex`）
+
+```latex
+% 本科默认（BibTeX + 旧版 gbt7714-unsrt）
+\usepackage[super,list,table,tikz]{styles/artratex}
+
+% 硕士默认（BibTeX + GB/T 7714—2025 专用样式，上标方括号引用）
+\usepackage[super,list,table,tikz,gbt2025]{styles/artratex}
+```
+
+> 说明：`gbt2025` 依赖 TeX Live 中较新的 `gbt7714` 宏包（包含 `gbt7714-2025-numeric.bst`）。如需改回普通数字引用或后续迁移至 `biblatex + biber`，只需调整 `artratex` 选项即可。
+
+### 4. 元信息填写位置
+
+- 跨文档共享信息（中英文题目、作者、学号、导师、专业、班级、学院、毕业年份、学位层次）：修改 `src/common/project-metadata.tex`；
+  - 硕士项目请将其中的 `\degree{学士}` 改为 `\degree{硕士}`。
+- 论文专属信息（中图分类号、UDC、密级、学校代码、研究方向、学位类别、提交日期、声明日期、签名图片、AI 声明信息）：修改 `src/thesis/common/initialization.tex`。
 
 ## 目录结构
 
